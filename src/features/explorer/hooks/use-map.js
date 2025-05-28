@@ -1,4 +1,4 @@
-import { ref, onMounted, onUnmounted } from 'vue';
+import { ref } from 'vue';
 import { logInfo, logError, logDebug } from '@/utils/logger';
 import { mapService } from '@/features/explorer/services/map-service';
 
@@ -9,26 +9,39 @@ export function useMap() {
     const error = ref(null);
     const markers = ref([]);
 
-    onMounted(() => {
-        loadMap();
-    });
-
-    onUnmounted(() => {
-        clearMarkers();
-    });
-
     const loadMap = async (elementId, options = {}) => {
+        if (!elementId) {
+            error.value = "Se requiere un ID de elemento para el mapa";
+            return;
+        }
+
         isLoading.value = true;
         error.value = null;
 
         try {
             const map = await mapService.initializeMap(elementId, options);
             mapInstance.value = map;
+            isMapLoaded.value = true;
+            logInfo('Mapa cargado correctamente');
 
-            setTimeout(() => {
-                isMapLoaded.value = true;
-                logInfo('Mapa cargado correctamente');
-            }, 1000);
+            try {
+                const userLocation = await mapService.getUserLocation();
+                setCenter(userLocation);
+                addMarker(userLocation, {
+                    title: 'Tu ubicación',
+                    icon: {
+                        path: google.maps.SymbolPath.CIRCLE,
+                        scale: 10,
+                        fillColor: "#4285F4",
+                        fillOpacity: 1,
+                        strokeColor: "#FFFFFF",
+                        strokeWeight: 2,
+                    }
+                });
+                logInfo('Ubicación del usuario detectada y centrada en el mapa');
+            } catch (locError) {
+                logError('No se pudo obtener la ubicación del usuario automáticamente');
+            }
 
             return mapInstance.value;
         } catch (err) {

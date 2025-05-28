@@ -1,49 +1,28 @@
 import { logInfo, logError } from '@/utils/logger';
+import { useGoogleStore } from '@/stores/google-store';
 
 export const mapService = {
     map: null,
-    apiKey: 'AIzaSyCqeDMZ3EMF5NKGTZjFcAmsc18Vfq45_Xo',
-    apiLoaded: false,
 
-    async loadGoogleMapsApi() {
-        try {
-            if (this.apiLoaded) return Promise.resolve();
+    async ensureApiLoaded() {
+        const googleStore = useGoogleStore();
 
-            logInfo('Cargando API de Google Maps');
-
-            return new Promise((resolve, reject) => {
-                const script = document.createElement('script');
-                script.src = `https://maps.googleapis.com/maps/api/js?key=${this.apiKey}&callback=initGoogleMapsCallback`;
-                script.async = true;
-                script.defer = true;
-
-                window.initGoogleMapsCallback = () => {
-                    this.apiLoaded = true;
-                    logInfo('API de Google Maps cargada correctamente');
-                    resolve();
-                };
-
-                script.onerror = (error) => {
-                    logError('Error al cargar la API de Google Maps');
-                    reject(error);
-                };
-
-                document.head.appendChild(script);
-            });
-        } catch (error) {
-            logError('Error al cargar la API de Google Maps: ' + error.message);
-            throw error;
+        if (!googleStore.mapsLoaded) {
+            await googleStore.initGoogleMaps();
         }
     },
 
     async initializeMap(elementId, options = {}) {
         try {
-            if (!this.apiLoaded) {
-                await this.loadGoogleMapsApi();
+            await this.ensureApiLoaded();
+
+            const mapElement = document.getElementById(elementId);
+            if (!mapElement) {
+                throw new Error(`No se encontró el elemento con id: ${elementId}`);
             }
 
             const defaultOptions = {
-                center: { lat: 19.432608, lng: -99.133209 },
+                center: { lat: -6.0375, lng: -76.9717 },
                 zoom: 12,
                 mapTypeId: google.maps.MapTypeId.ROADMAP
             };
@@ -51,12 +30,6 @@ export const mapService = {
             const mapOptions = { ...defaultOptions, ...options };
 
             logInfo('Inicializando mapa');
-            const mapElement = document.getElementById(elementId);
-
-            if (!mapElement) {
-                throw new Error(`No se encontró el elemento con id: ${elementId}`);
-            }
-
             this.map = new google.maps.Map(mapElement, mapOptions);
             return this.map;
         } catch (error) {
@@ -65,13 +38,38 @@ export const mapService = {
         }
     },
 
+    async getUserLocation() {
+        await this.ensureApiLoaded();
+
+        return new Promise((resolve, reject) => {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const userLocation = {
+                            lat: position.coords.latitude,
+                            lng: position.coords.longitude
+                        };
+                        resolve(userLocation);
+                    },
+                    (error) => {
+                        logError(`Error al obtener ubicación: ${error.message}`);
+                        reject(error);
+                    },
+                    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+                );
+            } else {
+                reject(new Error('Geolocalización no soportada por este navegador'));
+            }
+        });
+    },
+
     async getRoute(origin, destination, transportType = 'DRIVING') {
         try {
+            await this.ensureApiLoaded();
+
             if (!this.map) {
                 throw new Error('El mapa no ha sido inicializado');
             }
-
-            logInfo(`Calculando ruta de ${origin} a ${destination} usando ${transportType}`);
 
             return new Promise((resolve, reject) => {
                 const directionsService = new google.maps.DirectionsService();
@@ -107,19 +105,5 @@ export const mapService = {
             logError('Error al obtener ruta: ' + error.message);
             throw error;
         }
-    },
-
-    addMarker(position, options = {}) {
-        if (!this.map) {
-            throw new Error('El mapa no ha sido inicializado');
-        }
-
-        const marker = new google.maps.Marker({
-            position,
-            map: this.map,
-            ...options
-        });
-
-        return marker;
     }
 };
