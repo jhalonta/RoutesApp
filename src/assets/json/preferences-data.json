@@ -1,0 +1,201 @@
+{
+  "categories": [
+    {
+      "id": "cultural",
+      "name": "Cultural",
+      "gradient": "from-purple-500 to-indigo-600",
+      "color": "#a855f7",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M3 21h18M4 21V7l8-4v18M20 21V7l-8-4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon-stroke\"/><path d=\"M9 9v.01M9 13v.01M9 17v.01M15 9v.01M15 13v.01M15 17v.01\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" class=\"icon-dot\"/></svg>"
+    },
+    {
+      "id": "naturaleza",
+      "name": "Naturaleza",
+      "gradient": "from-green-500 to-emerald-600",
+      "color": "#10b981",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 7c0-2.5-2-4.5-4.5-4.5S3 4.5 3 7c0 2.19 1.57 4.02 3.64 4.43-.39.49-.64 1.1-.64 1.77 0 1.55 1.26 2.8 2.8 2.8.52 0 1.01-.14 1.42-.4A4.002 4.002 0 0014 22a4 4 0 004-4c0-1.43-.75-2.69-1.89-3.4A4.498 4.498 0 0012 7z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon-stroke\"/><path d=\"M12 7c0-2.5 2-4.5 4.5-4.5S21 4.5 21 7c0 1.88-1.15 3.49-2.78 4.17\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon-stroke\"/></svg>"
+    },
+    {
+      "id": "aventura",
+      "name": "Aventura",
+      "gradient": "from-orange-500 to-red-600",
+      "color": "#f97316",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M21 16l-8-8-4 4-6-6\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon-stroke\"/><circle cx=\"7\" cy=\"7\" r=\"2\" stroke=\"currentColor\" stroke-width=\"1.5\" class=\"icon-pulse\"/><path d=\"M21 9v7h-7\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon-arrow\"/></svg>"
+    },
+    {
+      "id": "historia",
+      "name": "Historia",
+      "gradient": "from-amber-500 to-yellow-600",
+      "color": "#f59e0b",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 8v4l3 3\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon-clock\"/><circle cx=\"12\" cy=\"12\" r=\"9\" stroke=\"currentColor\" stroke-width=\"1.5\" class=\"icon-stroke\"/><path d=\"M3 3l3 3m15-3l-3 3\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon-accent\"/></svg>"
+    },
+    {
+      "id": "relax",
+      "name": "Relax",
+      "gradient": "from-cyan-500 to-blue-600",
+      "color": "#06b6d4",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M17 21h2c1.1 0 2-.9 2-2v-2c0-2.5-1-4-3-4s-3 1.5-3 4M3 16c0-2.5 1-4 3-4s3 1.5 3 4v2c0 1.1-.9 2-2 2H5c-1.1 0-2-.9-2-2v-2z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon-stroke\"/><path d=\"M18 12V5c0-1.1-.9-2-2-2H8c-1.1 0-2 .9-2 2v7\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon-stroke\"/><circle cx=\"12\" cy=\"9\" r=\"2\" stroke=\"currentColor\" stroke-width=\"1.5\" class=\"icon-pulse\"/></svg>"
+    },
+    {
+      "id": "familiar",
+      "name": "Familiar",
+      "gradient": "from-pink-500 to-rose-600",
+      "color": "#ec4899",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"9\" cy=\"5\" r=\"2\" stroke=\"currentColor\" stroke-width=\"1.5\" class=\"icon-head\"/><circle cx=\"17\" cy=\"5\" r=\"2\" stroke=\"currentColor\" stroke-width=\"1.5\" class=\"icon-head\"/><path d=\"M9 8c-2 0-4 1-4 4v7h8v-7c0-3-2-4-4-4z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon-body\"/><path d=\"M17 8c2 0 4 1 4 4v7h-8v-7c0-3 2-4 4-4z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon-body\"/><circle cx=\"13\" cy=\"18\" r=\"2\" stroke=\"currentColor\" stroke-width=\"1.5\" class=\"icon-child\"/></svg>"
+    },
+    {
+      "id": "trekking",
+      "name": "Trekking",
+      "gradient": "from-violet-500 to-purple-700",
+      "color": "#8b5cf6",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M19 14l-7 7-4-4-5 5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon-trail\"/><path d=\"M14 5l4-2m-4 2v5m0-5l-4-2\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon-peak\"/><circle cx=\"6\" cy=\"11\" r=\"2\" stroke=\"currentColor\" stroke-width=\"1.5\" class=\"icon-hiker\"/><path d=\"M6 13v8m-2-3h4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon-legs\"/></svg>"
+    }
+  ],
+  "durations": [
+    {
+      "id": "half-day",
+      "name": "2-3 horas",
+      "icon": "⏱️",
+      "color": "from-blue-400 to-blue-600"
+    },
+    {
+      "id": "half-day-plus",
+      "name": "4-5 horas",
+      "icon": "⏰",
+      "color": "from-purple-400 to-purple-600"
+    },
+    {
+      "id": "full-day",
+      "name": "Día completo",
+      "icon": "🌅",
+      "color": "from-orange-400 to-orange-600"
+    },
+    {
+      "id": "multi-day",
+      "name": "Varios días",
+      "icon": "📅",
+      "color": "from-pink-400 to-pink-600"
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "low",
+      "name": "Baja",
+      "description": "Apto para todos",
+      "icon": "🚶",
+      "gradient": "from-emerald-400 to-emerald-600",
+      "bgGradient": "from-emerald-500/20 to-emerald-600/10",
+      "borderColor": "border-emerald-500/50"
+    },
+    {
+      "id": "moderate",
+      "name": "Moderada",
+      "description": "Requiere cierto esfuerzo",
+      "icon": "🥾",
+      "gradient": "from-amber-400 to-amber-600",
+      "bgGradient": "from-amber-500/20 to-amber-600/10",
+      "borderColor": "border-amber-500/50"
+    },
+    {
+      "id": "high",
+      "name": "Alta",
+      "description": "Buena condición física",
+      "icon": "🏔️",
+      "gradient": "from-red-400 to-red-600",
+      "bgGradient": "from-red-500/20 to-red-600/10",
+      "borderColor": "border-red-500/50"
+    }
+  ],
+  "travelWithOptions": [
+    {
+      "id": "solo",
+      "name": "Solo",
+      "icon": "🚶",
+      "gradient": "from-slate-400 to-slate-600"
+    },
+    {
+      "id": "couple",
+      "name": "En pareja",
+      "icon": "💑",
+      "gradient": "from-pink-400 to-pink-600"
+    },
+    {
+      "id": "family",
+      "name": "En familia",
+      "icon": "👨‍👩‍👧‍👦",
+      "gradient": "from-blue-400 to-blue-600"
+    },
+    {
+      "id": "friends",
+      "name": "Con amigos",
+      "icon": "👥",
+      "gradient": "from-purple-400 to-purple-600"
+    },
+    {
+      "id": "group",
+      "name": "Grupo grande",
+      "icon": "👫",
+      "gradient": "from-green-400 to-green-600"
+    }
+  ],
+  "budgets": [
+    {
+      "id": "economic",
+      "name": "Económico",
+      "range": "< S/. 50",
+      "icon": "💵",
+      "gradient": "from-emerald-400 to-emerald-600"
+    },
+    {
+      "id": "moderate",
+      "name": "Moderado",
+      "range": "S/. 50 - 150",
+      "icon": "💰",
+      "gradient": "from-blue-400 to-blue-600"
+    },
+    {
+      "id": "premium",
+      "name": "Premium",
+      "range": "> S/. 150",
+      "icon": "💎",
+      "gradient": "from-purple-400 to-purple-600"
+    }
+  ],
+  "activities": [
+    {
+      "id": "swimming",
+      "name": "Nadar",
+      "icon": "🏊",
+      "gradient": "from-cyan-400 to-cyan-600"
+    },
+    {
+      "id": "photography",
+      "name": "Fotografía",
+      "icon": "📸",
+      "gradient": "from-purple-400 to-purple-600"
+    },
+    {
+      "id": "gastronomy",
+      "name": "Gastronomía",
+      "icon": "🍽️",
+      "gradient": "from-orange-400 to-orange-600"
+    },
+    {
+      "id": "crafts",
+      "name": "Artesanías",
+      "icon": "🎨",
+      "gradient": "from-pink-400 to-pink-600"
+    },
+    {
+      "id": "hiking",
+      "name": "Senderismo",
+      "icon": "🥾",
+      "gradient": "from-green-400 to-green-600"
+    },
+    {
+      "id": "wildlife",
+      "name": "Observar fauna",
+      "icon": "🦜",
+      "gradient": "from-amber-400 to-amber-600"
+    }
+  ]
+}

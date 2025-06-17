@@ -1,9 +1,9 @@
 <script setup>
 import { ref, onMounted, watch } from 'vue';
 import { useRouter } from 'vue-router';
-import { usePlaces } from '@/features/explorer/hooks/use-places';
-import { useCategories } from '@/features/explorer/hooks/use-categories';
-import { logInfo } from '@/utils/logger';
+import { usePlaces } from '@/features/explorer/hooks/use-places.js';
+import { useCategories } from '@/features/explorer/hooks/use-categories.js';
+import { logInfo } from '@/utils/logger.js';
 
 const router = useRouter();
 const { recommendedPlaces, categoryPlaces, loading, error, fetchPlacesByCategory } = usePlaces();
@@ -20,12 +20,10 @@ const loadMore = async () => {
   if (isLoadingMore.value) return;
 
   isLoadingMore.value = true;
-  // Implementación futura para paginación
   await new Promise(resolve => setTimeout(resolve, 1000));
   isLoadingMore.value = false;
 };
 
-// Observar cambios en la categoría activa y cargar lugares correspondientes
 watch(activeCategory, async (newCategory) => {
   if (newCategory !== 'todas') {
     await fetchPlacesByCategory(newCategory);
@@ -35,9 +33,8 @@ watch(activeCategory, async (newCategory) => {
 
 <template>
   <div class="mt-6">
-    <h2 class="text-xl font-semibold text-[#E2E8F0] mb-4">Recomendaciones para tu zona</h2>
+    <h2 class="text-xl font-semibold text-[#E2E8F0] mb-4">  Sigue explorando y creando recuerdos inolvidables</h2>
 
-    <!-- Estado de carga -->
     <div v-if="loading" class="flex justify-center my-8">
       <svg class="animate-spin h-8 w-8 text-[#2A8AD4]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -45,13 +42,11 @@ watch(activeCategory, async (newCategory) => {
       </svg>
     </div>
 
-    <!-- Mensaje de error -->
     <div v-else-if="error" class="bg-red-500/20 text-red-300 p-4 rounded-lg my-4">
       {{ error }}
     </div>
 
-    <!-- Si están seleccionando una categoría específica, mostrar esos lugares -->
-    <div v-else-if="activeCategory !== 'todas' && categoryPlaces.length > 0" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+    <div v-else-if="activeCategory !== 'todas' && categoryPlaces.length > 0" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
       <div
           v-for="place in categoryPlaces"
           :key="place.id"
@@ -80,7 +75,7 @@ watch(activeCategory, async (newCategory) => {
         <div class="p-4">
           <div class="flex justify-between items-start">
             <h3 class="font-medium text-[#E2E8F0]">{{ place.name }}</h3>
-            <div class="flex items-center">
+            <div class="flex items-center ml-2 flex-shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#F4B740]" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
               </svg>
@@ -89,12 +84,18 @@ watch(activeCategory, async (newCategory) => {
             </div>
           </div>
           <p class="text-sm text-[#A8BBCF] mt-1">{{ place.type }}</p>
+          <p v-if="place.descripcion_corta" class="text-sm text-[#8B9AB2] mt-2 line-clamp-2">{{ place.descripcion_corta }}</p>
+          <div v-if="place.tiempo_estimado" class="flex items-center mt-2 text-xs text-[#A8BBCF]">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            {{ place.tiempo_estimado }}
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Para categoría "todas" o inicialmente, mostrar recomendados -->
-    <div v-else-if="recommendedPlaces.length > 0" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+    <div v-else-if="recommendedPlaces.length > 0" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
       <div
           v-for="place in recommendedPlaces"
           :key="place.id"
@@ -117,7 +118,7 @@ watch(activeCategory, async (newCategory) => {
         <div class="p-4">
           <div class="flex justify-between items-start">
             <h3 class="font-medium text-[#E2E8F0]">{{ place.name }}</h3>
-            <div class="flex items-center">
+            <div class="flex items-center ml-2 flex-shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#F4B740]" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
               </svg>
@@ -126,16 +127,21 @@ watch(activeCategory, async (newCategory) => {
             </div>
           </div>
           <p class="text-sm text-[#A8BBCF] mt-1">{{ place.type }}</p>
+          <p v-if="place.descripcion_corta" class="text-sm text-[#8B9AB2] mt-2 line-clamp-2">{{ place.descripcion_corta }}</p>
+          <div v-if="place.tiempo_estimado" class="flex items-center mt-2 text-xs text-[#A8BBCF]">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            {{ place.tiempo_estimado }}
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- No hay resultados -->
     <div v-else class="text-center py-8 text-[#A8BBCF]">
       No se encontraron lugares para esta selección
     </div>
 
-    <!-- Botón de cargar más -->
     <div v-if="(categoryPlaces.length > 0 || recommendedPlaces.length > 0)" class="mt-4 text-center">
       <button
           @click="loadMore"

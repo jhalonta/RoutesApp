@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
-import { useMap } from '@/features/explorer/hooks/use-map';
-import { logInfo, logError } from '@/utils/logger';
+import { useMap } from '@/features/explorer/hooks/use-map.js';
+import { logInfo, logError } from '@/utils/logger.js';
 
 const mapContainerId = 'google-map-container';
 const { isMapLoaded, isLoading, mapInstance, loadMap, setZoom, setCenter } = useMap();

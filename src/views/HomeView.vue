@@ -1,13 +1,12 @@
 <script setup>
 import { ref, onMounted } from 'vue';
-import Header from '@/features/explorer/components/composite/Header.vue';
-import Sidebar from '@/features/explorer/components/composite/Sidebar.vue';
-import MapView from '@/features/explorer/components/composite/MapView.vue';
-import RecentDestinations from '@/features/explorer/components/composite/RecentDestinations.vue';
-import RecommendedPlaces from '@/features/explorer/components/composite/RecommendedPlaces.vue';
-import CategoryFilter from '@/features/explorer/components/composite/CategoryFilter.vue';
-import MobileTransport from '@/features/explorer/components/composite/MobileTransport.vue';
-import MobileNavigation from '@/features/explorer/components/composite/MobileNavigation.vue';
+import Header from '@/features/explorer/components/composite/home/Header.vue';
+import Sidebar from '@/features/explorer/components/composite/home/Sidebar.vue';
+import RecentDestinations from '@/features/explorer/components/composite/home/RecentDestinations.vue';
+import RecommendedPlaces from '@/features/explorer/components/composite/home/RecommendedPlaces.vue';
+import CategoryFilter from '@/features/explorer/components/composite/home/CategoryFilter.vue';
+import MobileTransport from '@/features/explorer/components/composite/home/MobileTransport.vue';
+import MobileNavigation from '@/features/explorer/components/composite/home/MobileNavigation.vue';
 import SearchInput from '@/features/explorer/components/ui/SearchInput.vue';
 import { useCategories } from '@/features/explorer/hooks/use-categories';
 import { useSearch } from '@/features/explorer/hooks/use-search';
@@ -52,25 +51,23 @@ const toggleSidebar = () => {
       <div class="flex-1 overflow-y-auto p-6">
         <div class="max-w-7xl mx-auto">
           <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
-            <!-- Map -->
-            <div class="xl:col-span-2">
-              <!-- Ya no necesitamos pasar isLoaded porque el componente lo maneja internamente -->
-              <MapView />
+            <div class="xl:col-span-2 space-y-6">
+              <!-- Category Filter -->
+              <CategoryFilter
+                  :categories="categories"
+                  :active-category="activeCategory"
+                  @set-category="setActiveCategory"
+              />
+
+              <!-- Recommended Places -->
+              <RecommendedPlaces />
             </div>
 
             <!-- Recent Destinations -->
-            <RecentDestinations />
+            <div class="h-fit sticky top-0">
+              <RecentDestinations />
+            </div>
           </div>
-
-          <!-- Category Filter -->
-          <CategoryFilter
-              :categories="categories"
-              :active-category="activeCategory"
-              @set-category="setActiveCategory"
-          />
-
-          <!-- Recommended Places -->
-          <RecommendedPlaces />
         </div>
       </div>
     </div>

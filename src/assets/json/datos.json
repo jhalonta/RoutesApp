@@ -1,0 +1,340 @@
+{
+  "destinos_turisticos": [
+    {
+      "id": "LUGAR-001",
+      "nombre": "Tarapoto – Lamas Cultural",
+      "vista_previa": {
+        "descripcion_corta": "Ruta cultural entre la ciudad selvática de Tarapoto y el pueblo quechua-lamista de Lamas",
+        "imagen_principal": "https://portal.andina.pe/EDPfotografia3/Thumbnail/2023/10/08/001001886W.jpg",
+        "calificacion": 4.7,
+        "total_reseñas": 1321,
+        "tiempo_estimado": "4-5 horas",
+        "categorias": ["cultural", "historia", "familiar"],
+        "highlight": "¡Conoce el Castillo de Lamas y comunidades originarias!"
+      },
+      "informacion_completa": {
+        "descripcion_detallada": "Esta ruta conecta dos mundos fascinantes: Tarapoto, ciudad moderna y vibrante, con Lamas, cuna de una cultura ancestral viva. A solo 25 minutos por carretera asfaltada, podrás visitar el Castillo de Lamas, el mirador natural, el barrio nativo Wayku y talleres artesanales donde observar la elaboración de cerámica y tejidos tradicionales. Ideal para quienes buscan una experiencia cultural profunda sin alejarse demasiado de la ciudad.",
+        "ubicacion": {
+          "latitud": -6.421724,
+          "longitud": -76.515727,
+          "direccion": "Lamas, San Martín",
+          "como_llegar": "Desde Tarapoto, tomar la carretera asfaltada hacia Lamas (aprox. 25 min en auto particular o colectivo)",
+          "google_maps_link": "https://maps.app.goo.gl/DHMU3d1pRna7mR9LA"
+        },
+        "galeria_imagenes": [
+          {
+            "url": "https://www.ytuqueplanes.com/imagenes/fotos/novedades/interna-Pueblo-de-Lamas-6.jpg",
+            "descripcion": "Castillo de Lamas con arquitectura medieval"
+          },
+          {
+            "url": "https://tarapoto.com/wp-content/uploads/2020/04/wayku.jpg",
+            "descripcion": "Vecinas y vecinos del barrio Wayku celebrando en un día festivo"
+          },
+          {
+            "url": "https://www.ytuqueplanes.com/imagenes/fotos/novedades/interna-Pueblo-de-Lamas-7.jpg",
+            "descripcion": "Artesana Kechwa mostrando técnicas de tejido"
+          },
+          {
+            "url": "https://www.kuritours.com/wp-content/uploads/2022/03/Foto-4-768x512.jpg",
+            "descripcion": "Vista panorámica desde el mirador de Lamas"
+          }
+        ],
+        "video_recomendado": "https://youtu.be/dkXZdQCmChI?si=1pHplXNvVCowcteO",
+        "que_hacer": [
+          "Visitar el Castillo de Lamas",
+          "Recorrer el barrio nativo Wayku",
+          "Observar demostraciones de artesanía local",
+          "Disfrutar las vistas desde los miradores",
+          "Conocer la cultura quechua-lamista"
+        ],
+        "horarios_lugar": {
+          "dias": "Lunes a Domingo",
+          "horario_general": "08:30 - 17:00",
+          "mejor_momento": "09:00 - 11:00 (menos calor)",
+          "temporada_recomendada": "Julio - Agosto"
+        },
+        "costos_referenciales": {
+          "entrada": "Castillo de Lamas: S/. 5-10",
+          "servicios_adicionales": "Artesanías y comida local disponible",
+          "nota": "Los precios pueden variar. Se recomienda verificar antes de visitar."
+        },
+        "servicios_disponibles": [
+          "Estacionamiento",
+          "Baños públicos",
+          "Venta de artesanías",
+          "Restaurantes locales",
+          "Miradores públicos"
+        ],
+        "recomendaciones": [
+          "Llevar sombrero o gorra para el sol",
+          "Vestir ropa cómoda y respetuosa",
+          "Traer cámara con buena batería",
+          "Llevar agua para hidratarse",
+          "Aprender algunas frases en quechua es un plus"
+        ],
+        "accesibilidad": {
+          "apto_sillas_ruedas": "Parcialmente (centro de Lamas)",
+          "dificultad_fisica": "Baja",
+          "apto_para": ["familias", "adultos mayores", "niños"]
+        },
+        "mejor_epoca": {
+          "recomendada": "Abril - Octubre (menos lluvias)",
+          "evitar": "Enero - Marzo (lluvias frecuentes)"
+        }
+      },
+      "comentarios": [
+        {
+          "usuario": "Luis Herrera",
+          "fecha": "2024-10-12",
+          "calificacion": 5,
+          "comentario": "El castillo es hermoso y la vista desde el mirador es espectacular. Me encantó hablar con la gente del barrio Wayku."
+        },
+        {
+          "usuario": "Sofía León",
+          "fecha": "2024-09-30",
+          "calificacion": 4,
+          "comentario": "Muy enriquecedor culturalmente. Las artesanías son hermosas y los lugareños muy amables."
+        }
+      ]
+    },
+    {
+      "id": "LUGAR-002",
+      "nombre": "Laguna Azul (Sauce)",
+      "vista_previa": {
+        "descripcion_corta": "Hermosa laguna de aguas turquesas ideal para nadar, pasear en bote y disfrutar de un día de relax",
+        "imagen_principal": "https://www.ytuqueplanes.com/imagenes//fotos/novedades/b-Laguna-Sauce-.webp",
+        "calificacion": 4.8,
+        "total_reseñas": 2040,
+        "tiempo_estimado": "Día completo",
+        "categorias": ["naturaleza", "relax", "familiar"],
+        "highlight": "¡Aguas turquesas rodeadas de vegetación amazónica!"
+      },
+      "informacion_completa": {
+        "descripcion_detallada": "La Laguna Azul o Laguna de Sauce es un hermoso lago natural rodeado de exuberante vegetación selvática. Sus aguas tranquilas y de color turquesa la convierten en un destino perfecto para quienes buscan relajarse, nadar o simplemente disfrutar del paisaje. El lugar cuenta con áreas de playa, restaurantes locales y la posibilidad de realizar actividades acuáticas como paseos en bote o kayak.",
+        "ubicacion": {
+          "latitud": -6.70237,
+          "longitud": -76.21739,
+          "direccion": "Laguna Azul, Sauce, San Martín",
+          "como_llegar": "Desde Tarapoto, tomar la carretera a Sauce (aprox. 1 hora). Incluye cruce en balsa sobre el río Huallaga.",
+          "google_maps_link": "https://maps.app.goo.gl/3QnWHvsfzEEmdR4x7"
+        },
+        "galeria_imagenes": [
+          {
+            "url": "https://www.infobae.com/resizer/v2/6OW6FGY2RVDBJODL37KFBYNVPI.jpg?auth=a9b6257434f7817b86870ab4c8df089cf4088ec41fd028d8173ca1722acfe782&smart=true&width=992&height=558&quality=85",
+            "descripcion": "Vista panorámica de la Laguna Azul"
+          },
+          {
+            "url": "https://tinganatours.com/dist/users/tinganatours.com/admintingana@tinganatours.com/img/max/tours-laguna-azul-galeria4-11968.jpg",
+            "descripcion": "Embarcaciones disponibles para paseos"
+          },
+          {
+            "url": "https://images.trvl-media.com/lodging/42000000/41270000/41262300/41262228/9e9efa3f.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill",
+            "descripcion": "Área de descanso con palmeras"
+          }
+        ],
+        "video_recomendado": "https://youtu.be/rYv9vdAqYJA?si=q4_72aBEE5FNzV9X",
+        "que_hacer": [
+          "Nadar en la laguna",
+          "Pasear en bote o kayak",
+          "Disfrutar de la gastronomía local",
+          "Tomar fotografías del paisaje",
+          "Relajarse en las áreas de playa"
+        ],
+        "horarios_lugar": {
+          "dias": "Todos los días",
+          "horario_general": "08:00 - 17:00",
+          "mejor_momento": "09:00 - 12:00 (sol menos intenso)",
+          "temporada_recomendada": "Junio - Agosto"
+        },
+        "costos_referenciales": {
+          "entrada": "Generalmente libre",
+          "servicios_adicionales": "Paseo bote: S/. 10-20, Kayak: S/. 20-30/hora",
+          "nota": "Precios referenciales, pueden variar según temporada"
+        },
+        "servicios_disponibles": [
+          "Restaurantes con comida típica",
+          "Alquiler de botes y kayaks",
+          "Áreas de descanso",
+          "Estacionamiento",
+          "Servicios higiénicos"
+        ],
+        "recomendaciones": [
+          "Llevar ropa de baño y cambio",
+          "Usar bloqueador solar",
+          "Traer repelente de insectos",
+          "Llevar efectivo para servicios locales",
+          "Respetar el ecosistema, no dejar basura"
+        ],
+        "accesibilidad": {
+          "apto_sillas_ruedas": "Limitado",
+          "dificultad_fisica": "Baja",
+          "apto_para": ["familias", "parejas", "grupos de amigos"]
+        },
+        "mejor_epoca": {
+          "recomendada": "Mayo - Octubre (época seca)",
+          "evitar": "Febrero - Marzo (lluvias intensas)"
+        }
+      },
+      "comentarios": []
+    },
+    {
+      "id": "LUGAR-003",
+      "nombre": "Catarata de Ahuashiyacu",
+      "vista_previa": {
+        "descripcion_corta": "Impresionante caída de agua de 40 metros rodeada de vegetación, perfecta para refrescarse",
+        "imagen_principal": "https://www.machupicchuterra.com/wp-content/uploads/Ahuashiyacu6-media.jpg",
+        "calificacion": 4.8,
+        "total_reseñas": 2456,
+        "tiempo_estimado": "2-3 horas",
+        "categorias": ["naturaleza", "aventura", "familiar"],
+        "highlight": "¡Cascada icónica de fácil acceso desde Tarapoto!"
+      },
+      "informacion_completa": {
+        "descripcion_detallada": "La Catarata de Ahuashiyacu es uno de los atractivos naturales más visitados cerca de Tarapoto. Con aproximadamente 40 metros de altura, su nombre significa 'agua que ríe' en quechua. Se encuentra dentro del Área de Conservación Regional Cordillera Escalera y es de fácil acceso mediante una corta caminata. La poza natural al pie de la catarata invita a un refrescante baño.",
+        "ubicacion": {
+          "latitud": -6.455363,
+          "longitud": -76.308441,
+          "direccion": "Banda de Shilcayo, San Martín",
+          "como_llegar": "A 14 km de Tarapoto, 20 minutos en auto por carretera asfaltada",
+          "google_maps_link": "https://maps.app.goo.gl/3ouRwhQUtQiJ49yK6"
+        },
+        "galeria_imagenes": [
+          {
+            "url": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/10/5a/f0/49.jpg",
+            "descripcion": "Vista frontal de la catarata"
+          },
+          {
+            "url": "https://lh3.googleusercontent.com/gps-cs-s/AC9h4nqo2oRqST4o-tXmwR-7y5FtQfirwy4Kfy0CwOJ3SgE4j5XN9C04Kud9AXVvghGeR_RCcNOTEY7hX9Ell65K0xV1Cg883E4TgJhjmZW4pMXaBYNRJ5CVCMhPf8bubSm5iFPmQEHn=w408-h306-k-no",
+            "descripcion": "Piscina natural para nadar"
+          },
+          {
+            "url": "https://www.martinzamoratarapoto.com/wp-content/uploads/2016/03/cataratas-ahuashiyacu-02.jpg",
+            "descripcion": "Sendero de acceso"
+          }
+        ],
+        "video_recomendado": "https://www.tiktok.com/@visit.tarapoto.agencia/video/7449430973042773253",
+        "que_hacer": [
+          "Bañarse en la piscina natural",
+          "Fotografiar el paisaje",
+          "Observar la flora y fauna local",
+          "Hacer picnic en áreas permitidas",
+          "Caminar por los senderos señalizados"
+        ],
+        "horarios_lugar": {
+          "dias": "Todos los días",
+          "horario_general": "08:00 - 17:00",
+          "mejor_momento": "09:00 - 11:00 (menos visitantes)",
+          "temporada_recomendada": "Junio - Agosto"
+        },
+        "costos_referenciales": {
+          "entrada": "Adultos: S/. 5, Niños: S/. 3",
+          "servicios_adicionales": "Estacionamiento: S/. 5",
+          "nota": "Precios pueden variar"
+        },
+        "servicios_disponibles": [
+          "Estacionamiento vigilado",
+          "Vestidores y duchas",
+          "Venta de snacks y bebidas",
+          "Área de picnic",
+          "Senderos señalizados"
+        ],
+        "recomendaciones": [
+          "Usar calzado antideslizante",
+          "Llevar ropa de baño y toalla",
+          "Aplicar repelente de insectos",
+          "No alimentar animales silvestres",
+          "Respetar las señalizaciones"
+        ],
+        "accesibilidad": {
+          "apto_sillas_ruedas": "No",
+          "dificultad_fisica": "Baja-Moderada",
+          "apto_para": ["familias", "aventureros", "naturalistas"]
+        },
+        "mejor_epoca": {
+          "recomendada": "Mayo - Octubre (temporada seca)",
+          "evitar": "Febrero - Marzo (caudal muy alto)"
+        }
+      },
+      "comentarios": []
+    },
+    {
+      "id": "LUGAR-004",
+      "nombre": "Catarata Huacamaillo",
+      "vista_previa": {
+        "descripcion_corta": "Aventura de trekking por la selva hasta una impresionante catarata escondida",
+        "imagen_principal": "https://trekkingperuano.com/wp-content/uploads/2024/07/trekking-catarata-de-huacamaillo-1024x683.jpg",
+        "calificacion": 4.7,
+        "total_reseñas": 1650,
+        "tiempo_estimado": "5-6 horas (ida y vuelta)",
+        "categorias": ["aventura", "naturaleza", "trekking"],
+        "highlight": "¡Sendero selvático y baño refrescante bajo la catarata!"
+      },
+      "informacion_completa": {
+        "descripcion_detallada": "La Catarata Huacamaillo es un tesoro escondido perfecto para los amantes del trekking y la naturaleza. Ubicada en San Antonio de Cumbaza, esta aventura requiere una caminata de aproximadamente 2 horas por senderos selváticos, cruzando pequeños ríos y disfrutando de la rica biodiversidad amazónica. La recompensa es una hermosa catarata de 20 metros con una refrescante poza natural.",
+        "ubicacion": {
+          "latitud": -6.5167,
+          "longitud": -76.3833,
+          "direccion": "San Antonio de Cumbaza, San Martín",
+          "como_llegar": "30 minutos desde Tarapoto hasta San Antonio de Cumbaza, luego iniciar caminata",
+          "google_maps_link": "https://maps.google.com/?q=-6.5167,-76.3833"
+        },
+        "galeria_imagenes": [
+          {
+            "url": "https://www.tourstierraverde.com/wp-content/uploads/2017/10/tour-catarata-huacamaillo-1.jpg",
+            "descripcion": "Sendero selvático"
+          },
+          {
+            "url": "https://www.tourstierraverde.com/wp-content/uploads/2017/10/tour-catarata-huacamaillo-8.jpg",
+            "descripcion": "Vista de la catarata"
+          },
+          {
+            "url": "https://www.tourstierraverde.com/wp-content/uploads/2017/10/tour-catarata-huacamaillo-3.jpg",
+            "descripcion": "Poza natural"
+          }
+        ],
+        "video_recomendado": "https://youtu.be/CKktu864Xvc?si=RQySrFsJqcV4DuL-",
+        "que_hacer": [
+          "Trekking por senderos naturales",
+          "Cruzar pequeños ríos",
+          "Nadar en la poza de la catarata",
+          "Observar flora y fauna",
+          "Fotografía de naturaleza"
+        ],
+        "horarios_lugar": {
+          "dias": "Todos los días",
+          "horario_general": "07:30 - 15:00",
+          "mejor_momento": "Temprano en la mañana",
+          "temporada_recomendada": "Junio - Agosto"
+        },
+        "costos_referenciales": {
+          "entrada": "Generalmente libre",
+          "servicios_adicionales": "Se recomienda contratar guía local",
+          "nota": "Verificar con la comunidad local"
+        },
+        "servicios_disponibles": [
+          "Guías locales en el pueblo",
+          "Área de picnic natural",
+          "Senderos marcados parcialmente"
+        ],
+        "recomendaciones": [
+          "Usar zapatillas de trekking impermeables",
+          "Llevar repelente y bloqueador",
+          "Traer agua y snacks",
+          "Ropa de baño y toalla",
+          "Bolsa impermeable para equipos",
+          "Preferible ir con guía local"
+        ],
+        "accesibilidad": {
+          "apto_sillas_ruedas": "No",
+          "dificultad_fisica": "Moderada-Alta",
+          "apto_para": ["aventureros", "amantes del trekking"]
+        },
+        "mejor_epoca": {
+          "recomendada": "Mayo - Octubre (senderos secos)",
+          "evitar": "Febrero - Marzo (ríos crecidos)"
+        }
+      },
+      "comentarios": []
+    }
+  ]
+}

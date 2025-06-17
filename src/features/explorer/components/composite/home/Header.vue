@@ -1,8 +1,8 @@
 <script setup>
 import SearchInput from '@/features/explorer/components/ui/SearchInput.vue';
 import ProfileButton from '@/features/explorer/components/ui/ProfileButton.vue';
-import { useUser } from '@/features/explorer/hooks/use-user';
-import { useSearch } from '@/features/explorer/hooks/use-search';
+import { useUser } from '@/features/explorer/hooks/use-user.js';
+import { useSearch } from '@/features/explorer/hooks/use-search.js';
 
 const { currentUser } = useUser();
 const { searchQuery, handleSearch } = useSearch();

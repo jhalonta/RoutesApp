@@ -115,7 +115,9 @@ onMounted(() => {
 <style scoped>
 /* Estilos para el fondo con gradiente radial */
 .bg-gradient-radial {
-  background-image: radial-gradient(var(--tw-gradient-stops));
+  --tw-gradient-from: transparent;
+  --tw-gradient-to: #0B0F18;
+  background-image: radial-gradient(circle, var(--tw-gradient-from), var(--tw-gradient-to));
 }
 
 /* Animación para el botón cuando se hace clic */

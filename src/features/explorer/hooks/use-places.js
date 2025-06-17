@@ -7,6 +7,7 @@ export function usePlaces() {
     const categoryPlaces = ref([]);
     const loading = ref(false);
     const error = ref(null);
+    const availableCategories = ref([]);
 
     const fetchRecommendedPlaces = async () => {
         if (recommendedPlaces.value.length > 0) return recommendedPlaces.value;
@@ -54,7 +55,41 @@ export function usePlaces() {
         }
     };
 
+    const fetchPlaceDetails = async (placeId) => {
+        try {
+            loading.value = true;
+            error.value = null;
+
+            logDebug(`Obteniendo detalles del lugar: ${placeId}`);
+            const data = await placesService.getPlaceById(placeId);
+
+            if (!data) {
+                throw new Error('Lugar no encontrado');
+            }
+
+            logInfo(`Detalles cargados para: ${data.name}`);
+            return data;
+        } catch (err) {
+            logError(`Error al cargar detalles del lugar: ${err.message}`);
+            error.value = 'Error al cargar detalles del lugar';
+            return null;
+        } finally {
+            loading.value = false;
+        }
+    };
+
+    const loadAvailableCategories = () => {
+        try {
+            availableCategories.value = placesService.getAllCategories();
+            logInfo(`Categorías disponibles: ${availableCategories.value.join(', ')}`);
+        } catch (err) {
+            logError(`Error al cargar categorías: ${err.message}`);
+            availableCategories.value = ['cultural', 'naturaleza', 'aventura'];
+        }
+    };
+
     onMounted(() => {
+        loadAvailableCategories();
         fetchRecommendedPlaces().catch(err => {
             logError(`Error en la carga inicial de lugares: ${err.message}`);
         });
@@ -65,7 +100,9 @@ export function usePlaces() {
         categoryPlaces,
         loading,
         error,
+        availableCategories,
         fetchRecommendedPlaces,
-        fetchPlacesByCategory
+        fetchPlacesByCategory,
+        fetchPlaceDetails
     };
 }

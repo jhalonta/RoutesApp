@@ -1,7 +1,7 @@
 <script setup>
 import { useRouter } from 'vue-router';
-import { useUser } from '@/features/explorer/hooks/use-user';
-import { useDestinations } from '@/features/explorer/hooks/use-destinations';
+import { useUser } from '@/features/explorer/hooks/use-user.js';
+import { useDestinations } from '@/features/explorer/hooks/use-destinations.js';
 
 const router = useRouter();
 const { currentUser } = useUser();
