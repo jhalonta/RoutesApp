@@ -1,174 +1,258 @@
 <script setup>
-import { ref, onMounted, watch } from 'vue';
+import { ref, watch, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { usePlaces } from '@/features/explorer/hooks/use-places.js';
-import { useCategories } from '@/features/explorer/hooks/use-categories.js';
+import { usePreferencesStore } from '@/features/explorer/stores/preferences-store';
 import { logInfo } from '@/utils/logger.js';
 
-const router = useRouter();
-const { recommendedPlaces, categoryPlaces, loading, error, fetchPlacesByCategory } = usePlaces();
-const { activeCategory } = useCategories();
+const ITEMS_PER_PAGE = 12;
 
-const isLoadingMore = ref(false);
+const router = useRouter();
+const preferencesStore = usePreferencesStore();
+const { recommendedPlaces, loading, error, refreshRecommendations } = usePlaces();
+
+const visibleCount = ref(ITEMS_PER_PAGE);
+const isRefreshing = ref(false);
+
+// Computed para verificar si hay recomendaciones válidas
+const hasValidRecommendations = computed(() => {
+  return recommendedPlaces.value && recommendedPlaces.value.length > 0;
+});
+
+// Lista paginada
+const visiblePlaces = computed(() => {
+  return recommendedPlaces.value.slice(0, visibleCount.value);
+});
+
+// Watcher para cambios en preferencias
+watch(
+    () => preferencesStore.preferences,
+    async (newPreferences, oldPreferences) => {
+      if (newPreferences && JSON.stringify(newPreferences) !== JSON.stringify(oldPreferences)) {
+        logInfo('Preferencias cambiadas, refrescando recomendaciones...');
+        await refreshRecommendationsReactive();
+      }
+    },
+    { deep: true }
+);
+
+// Watcher para cambios en el estado de validez de preferencias
+watch(
+    () => preferencesStore.isValid,
+    async (isValid) => {
+      if (isValid) {
+        logInfo('Preferencias válidas, obteniendo recomendaciones...');
+        await refreshRecommendationsReactive();
+      }
+    }
+);
+
+// Reset visibleCount cuando las recomendaciones cambian
+watch(recommendedPlaces, () => {
+  visibleCount.value = ITEMS_PER_PAGE;
+});
+
+// Función reactiva para refrescar recomendaciones
+const refreshRecommendationsReactive = async () => {
+  if (isRefreshing.value) return;
+
+  isRefreshing.value = true;
+  try {
+    if (refreshRecommendations) {
+      await refreshRecommendations();
+    }
+  } catch (err) {
+    logInfo(`Error al refrescar recomendaciones: ${err.message}`);
+  } finally {
+    isRefreshing.value = false;
+  }
+};
 
 const goToPlace = (placeId) => {
   logInfo(`Navegando al lugar: ${placeId}`);
   router.push(`/place/${placeId}`);
 };
 
-const loadMore = async () => {
-  if (isLoadingMore.value) return;
-
-  isLoadingMore.value = true;
-  await new Promise(resolve => setTimeout(resolve, 1000));
-  isLoadingMore.value = false;
+const loadMore = () => {
+  if (isRefreshing.value) return;
+  visibleCount.value += ITEMS_PER_PAGE;
 };
 
-watch(activeCategory, async (newCategory) => {
-  if (newCategory !== 'todas') {
-    await fetchPlacesByCategory(newCategory);
+// Función para obtener las clases CSS según el ranking de LightFM
+const getCardClasses = (place) => {
+  const baseClasses = "rounded-2xl shadow-lg overflow-hidden cursor-pointer transition-all duration-500 transform";
+  const ranking = place.lightfmRanking || 999;
+
+  if (ranking === 1) {
+    return `${baseClasses} bg-gradient-to-br from-[#1C1F26] to-[#2A2F3A] border-2 border-[#2A8AD4]/60 ring-2 ring-[#2A8AD4]/20 hover:shadow-xl hover:shadow-[#2A8AD4]/20 hover:scale-[1.02] hover:border-[#2A8AD4]`;
+  } else if (ranking === 2) {
+    return `${baseClasses} bg-gradient-to-br from-[#1C1F26] to-[#252A36] border-2 border-gray-300/50 ring-3 ring-gray-300/15 hover:shadow-xl hover:shadow-gray-300/15 hover:scale-[1.02] hover:border-gray-200`;
+  } else if (ranking === 3) {
+    return `${baseClasses} bg-gradient-to-br from-[#1C1F26] to-[#252A36] border-2 border-orange-400/40 ring-2 ring-orange-400/10 hover:shadow-xl hover:shadow-orange-400/10 hover:scale-[1.02] hover:border-orange-300`;
+  } else {
+    return `${baseClasses} bg-gradient-to-br from-[#1C1F26] to-[#222733] border border-[#3A3E4D]/30 hover:shadow-lg hover:border-[#4A5E7D] hover:scale-[1.01]`;
   }
-}, { immediate: true });
+};
+
+// Función para obtener el indicador de ranking
+const getRankingIndicator = (place) => {
+  const ranking = place.lightfmRanking || 999;
+
+  if (ranking === 1) {
+    return { icon: '👑', label: '1º' };
+  } else if (ranking === 2) {
+    return { icon: '🥈', label: '2º' };
+  } else if (ranking === 3) {
+    return { icon: '🥉', label: '3º' };
+  }
+  return null;
+};
 </script>
 
 <template>
-  <div class="mt-6">
-    <h2 class="text-xl font-semibold text-[#E2E8F0] mb-4">  Sigue explorando y creando recuerdos inolvidables</h2>
+  <div class="mt-1">
+    <h2 class="text-2xl font-bold text-[#E2E8F0] mb-6 leading-relaxed">
+      Sigue explorando y creando recuerdos inolvidables
+    </h2>
 
-    <div v-if="loading" class="flex justify-center my-8">
-      <svg class="animate-spin h-8 w-8 text-[#2A8AD4]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+    <div v-if="loading || isRefreshing" class="flex flex-col items-center justify-center my-8">
+      <svg class="animate-spin h-8 w-8 text-[#2A8AD4] mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
       </svg>
+      <p class="text-[#A8BBCF] text-sm">
+        {{ isRefreshing ? 'Actualizando recomendaciones...' : 'Cargando lugares...' }}
+      </p>
     </div>
 
     <div v-else-if="error" class="bg-red-500/20 text-red-300 p-4 rounded-lg my-4">
       {{ error }}
     </div>
 
-    <div v-else-if="activeCategory !== 'todas' && categoryPlaces.length > 0" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div v-else-if="hasValidRecommendations" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
       <div
-          v-for="place in categoryPlaces"
-          :key="place.id"
+          v-for="place in visiblePlaces"
+          :key="`${place.id}-${place.lightfmRanking || 'default'}`"
           @click="goToPlace(place.id)"
-          class="bg-[#1C1F26] rounded-xl shadow-md border border-[#3A3E4D]/20 overflow-hidden cursor-pointer hover:shadow-lg hover:border-[#3A3E4D] transition-all"
+          :class="getCardClasses(place)"
+          class="relative group"
       >
+        <div
+            v-if="getRankingIndicator(place)"
+            class="absolute top-3 left-3 z-20 bg-[#1C1F26]/80 backdrop-blur-sm rounded-full p-2 flex items-center gap-2 border border-white/10"
+        >
+          <span class="text-lg">{{ getRankingIndicator(place).icon }}</span>
+          <span class="text-white text-sm font-bold">{{ getRankingIndicator(place).label }}</span>
+        </div>
+
+        <div
+            v-if="place.lightfmRanking === 1"
+            class="absolute top-3 right-3 z-10 bg-[#2A8AD4] text-white px-3 py-1 rounded-full text-xs font-bold"
+        >
+          ⭐ TOP
+        </div>
+
         <div class="relative h-48 w-full overflow-hidden">
           <img
               :src="place.image"
               :alt="place.name"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
               @error="$event.target.src = '/images/placeholder-location.jpg'"
           >
-          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+          <div
+              v-if="place.lightfmRanking <= 3"
+              class="absolute inset-0 bg-gradient-to-t from-transparent via-white/3 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+          ></div>
           <div class="absolute bottom-3 left-3 flex items-center">
-            <div class="bg-[#1C1F26]/80 p-1 rounded-full mr-2">
+            <div class="bg-[#1C1F26]/90 backdrop-blur-sm p-2 rounded-full mr-2 border border-white/10">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#2A8AD4]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
               </svg>
             </div>
-            <span class="text-white text-sm">{{ place.location }}</span>
+            <span class="text-white text-sm font-medium drop-shadow-lg">{{ place.location }}</span>
           </div>
         </div>
 
-        <div class="p-4">
-          <div class="flex justify-between items-start">
-            <h3 class="font-medium text-[#E2E8F0]">{{ place.name }}</h3>
-            <div class="flex items-center ml-2 flex-shrink-0">
+        <div class="p-5">
+          <div class="flex justify-between items-start mb-3">
+            <h3 class="font-semibold text-[#E2E8F0] text-lg leading-tight pr-2">{{ place.name }}</h3>
+            <div class="flex items-center ml-2 flex-shrink-0 bg-[#2A2F3A] rounded-lg px-2 py-1">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#F4B740]" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
               </svg>
-              <span class="text-sm ml-1 text-[#E2E8F0]">{{ place.rating }}</span>
+              <span class="text-sm ml-1 text-[#E2E8F0] font-medium">{{ place.rating }}</span>
               <span class="text-xs ml-1 text-[#A8BBCF]">({{ place.reviews }})</span>
             </div>
           </div>
-          <p class="text-sm text-[#A8BBCF] mt-1">{{ place.type }}</p>
-          <p v-if="place.descripcion_corta" class="text-sm text-[#8B9AB2] mt-2 line-clamp-2">{{ place.descripcion_corta }}</p>
-          <div v-if="place.tiempo_estimado" class="flex items-center mt-2 text-xs text-[#A8BBCF]">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+
+          <div class="flex items-center mb-3">
+            <span class="bg-[#2A8AD4]/20 text-[#2A8AD4] px-3 py-1 rounded-full text-xs font-medium">{{ place.type }}</span>
+          </div>
+
+          <p v-if="place.descripcion_corta" class="text-sm text-[#8B9AB2] mb-3 line-clamp-2 leading-relaxed">{{ place.descripcion_corta }}</p>
+
+          <div v-if="place.tiempo_estimado" class="flex items-center text-xs text-[#A8BBCF] bg-[#2A2F3A]/50 rounded-lg px-3 py-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2 text-[#2A8AD4]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            {{ place.tiempo_estimado }}
+            <span class="font-medium">{{ place.tiempo_estimado }}</span>
           </div>
         </div>
+
+        <div
+            v-if="place.lightfmRanking <= 3"
+            class="absolute inset-0 border-2 border-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            :class="{
+            'border-[#2A8AD4]/50': place.lightfmRanking === 1,
+            'border-gray-300/50': place.lightfmRanking === 2,
+            'border-orange-400/50': place.lightfmRanking === 3
+          }"
+        ></div>
       </div>
     </div>
 
-    <div v-else-if="recommendedPlaces.length > 0" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      <div
-          v-for="place in recommendedPlaces"
-          :key="place.id"
-          @click="goToPlace(place.id)"
-          class="bg-[#1C1F26] rounded-xl shadow-md border border-[#3A3E4D]/20 overflow-hidden cursor-pointer hover:shadow-lg hover:border-[#3A3E4D] transition-all"
+    <div v-else class="text-center py-12">
+      <p class="text-[#A8BBCF] text-lg mb-2">No hay lugares disponibles</p>
+      <p class="text-[#8B9AB2] text-sm mb-4">Ajusta tus preferencias para obtener mejores recomendaciones</p>
+      <button
+          @click="refreshRecommendationsReactive"
+          class="px-6 py-2 bg-[#2A8AD4] text-white rounded-lg hover:bg-[#2A8AD4]/80 transition-colors"
+          :disabled="isRefreshing"
       >
-        <div class="relative h-48 w-full overflow-hidden">
-          <img :src="place.image" :alt="place.name" class="w-full h-full object-cover">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-          <div class="absolute bottom-3 left-3 flex items-center">
-            <div class="bg-[#1C1F26]/80 p-1 rounded-full mr-2">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#2A8AD4]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-              </svg>
-            </div>
-            <span class="text-white text-sm">{{ place.location }}</span>
-          </div>
-        </div>
-        <div class="p-4">
-          <div class="flex justify-between items-start">
-            <h3 class="font-medium text-[#E2E8F0]">{{ place.name }}</h3>
-            <div class="flex items-center ml-2 flex-shrink-0">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#F4B740]" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
-              </svg>
-              <span class="text-sm ml-1 text-[#E2E8F0]">{{ place.rating }}</span>
-              <span class="text-xs ml-1 text-[#A8BBCF]">({{ place.reviews }})</span>
-            </div>
-          </div>
-          <p class="text-sm text-[#A8BBCF] mt-1">{{ place.type }}</p>
-          <p v-if="place.descripcion_corta" class="text-sm text-[#8B9AB2] mt-2 line-clamp-2">{{ place.descripcion_corta }}</p>
-          <div v-if="place.tiempo_estimado" class="flex items-center mt-2 text-xs text-[#A8BBCF]">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            {{ place.tiempo_estimado }}
-          </div>
-        </div>
-      </div>
+        {{ isRefreshing ? 'Actualizando...' : 'Actualizar recomendaciones' }}
+      </button>
     </div>
 
-    <div v-else class="text-center py-8 text-[#A8BBCF]">
-      No se encontraron lugares para esta selección
-    </div>
-
-    <div v-if="(categoryPlaces.length > 0 || recommendedPlaces.length > 0)" class="mt-4 text-center">
+    <div v-if="hasValidRecommendations && visibleCount < recommendedPlaces.length" class="mt-12 text-center">
       <button
           @click="loadMore"
-          class="px-6 py-2 text-sm bg-[#141822] text-[#C7B8E0] rounded-lg hover:bg-[#1A1F2E] transition-all flex items-center justify-center mx-auto"
-          :disabled="isLoadingMore"
+          class="px-8 py-3 text-sm bg-gradient-to-r from-[#141822] to-[#1A1F2E] text-[#C7B8E0] rounded-xl hover:from-[#1A1F2E] hover:to-[#1F2433] transition-all duration-300 flex items-center justify-center mx-auto border border-[#3A3E4D]/30 hover:border-[#4A5E7D] shadow-lg hover:shadow-xl transform hover:scale-105"
       >
-        <template v-if="isLoadingMore">
-          <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-[#C7B8E0]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-          </svg>
-          Cargando...
-        </template>
-        <template v-else>
-          Ver más recomendaciones
-        </template>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12H8m0 0l4-4m-4 4l4 4" />
+        </svg>
+        Ver más destinos
       </button>
     </div>
   </div>
 </template>
 
 <style scoped>
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.group:hover .animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
 }
 </style>

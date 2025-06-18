@@ -22,34 +22,17 @@ export function downloadModelFile(modelData, filename = null) {
     }
 }
 
-export async function readModelFile(file) {
+export function loadModelFromImport(modelData) {
     try {
-        return new Promise((resolve, reject) => {
-            const reader = new FileReader();
+        if (!modelData || !modelData.version || !modelData.weights) {
+            throw new Error('Datos de modelo inválidos');
+        }
 
-            reader.onload = (e) => {
-                try {
-                    const modelData = JSON.parse(e.target.result);
-
-                    if (!modelData.version || !modelData.weights) {
-                        reject(new Error('Archivo de modelo inválido'));
-                        return;
-                    }
-
-                    logInfo(`Modelo cargado desde archivo: ${file.name}`);
-                    resolve(modelData);
-
-                } catch (error) {
-                    reject(error);
-                }
-            };
-
-            reader.onerror = () => reject(new Error('Error leyendo archivo'));
-            reader.readAsText(file);
-        });
+        logInfo('Modelo cargado desde import');
+        return modelData;
 
     } catch (error) {
-        logError('Error cargando archivo de modelo:', error);
+        logError('Error cargando modelo desde import:', error);
         throw error;
     }
 }

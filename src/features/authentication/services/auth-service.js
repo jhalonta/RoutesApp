@@ -6,10 +6,15 @@ import {
     signOut
 } from 'firebase/auth';
 import { logInfo, logError } from '@/utils/logger';
+import authStorage from '@/storage/auth-storage';
 
 export const loginWithEmail = async (email, password) => {
     try {
         const userCredential = await signInWithEmailAndPassword(auth, email, password);
+        const token = await userCredential.user.getIdToken();
+
+        await authStorage.saveAuthData(token, userCredential.user.uid);
+
         logInfo('Usuario ha iniciado sesión correctamente');
         return { success: true, user: userCredential.user };
     } catch (error) {
@@ -26,6 +31,9 @@ export const registerWithEmail = async (nombre, email, password) => {
             displayName: nombre
         });
 
+        const token = await userCredential.user.getIdToken();
+        await authStorage.saveAuthData(token, userCredential.user.uid);
+
         logInfo('Usuario registrado correctamente');
         return { success: true, user: userCredential.user };
     } catch (error) {
@@ -37,6 +45,7 @@ export const registerWithEmail = async (nombre, email, password) => {
 export const logout = async () => {
     try {
         await signOut(auth);
+        await authStorage.clearAuthData();
         logInfo('Usuario ha cerrado sesión correctamente');
         return { success: true };
     } catch (error) {
@@ -61,5 +70,24 @@ export const getAuthErrorMessage = (error) => {
             return 'La contraseña es demasiado débil';
         default:
             return 'Error al procesar la solicitud. Por favor intente nuevamente';
+    }
+};
+
+export const getStoredAuthData = async () => {
+    return await authStorage.getAuthData();
+};
+
+export const refreshToken = async () => {
+    try {
+        if (auth.currentUser) {
+            const token = await auth.currentUser.getIdToken(true);
+            await authStorage.saveAuthData(token, auth.currentUser.uid);
+            logInfo('Token renovado exitosamente');
+            return { success: true, token };
+        }
+        return { success: false, error: 'No hay usuario autenticado' };
+    } catch (error) {
+        logError('Error renovando token: ' + error.message);
+        return { success: false, error };
     }
 };

@@ -6,8 +6,9 @@ import RegisterView from "@/views/RegisterView.vue"
 import PlaceDetailsView from "@/views/PlaceDetailsView.vue"
 import { auth } from '@/services/firebase-config'
 import { logInfo } from '@/utils/logger'
+import authStorage from '@/storage/auth-storage'
 
-const ENABLE_TRAINING = true; // Cambiar a false para producción
+const ENABLE_TRAINING = true;
 
 const routes = [
   {
@@ -19,11 +20,17 @@ const routes = [
     path: '/login',
     name: 'Login',
     component: LoginView,
+    meta: {
+      requiresGuest: true
+    }
   },
   {
     path: '/register',
     name: 'Register',
     component: RegisterView,
+    meta: {
+      requiresGuest: true
+    }
   },
   {
     path: '/home',
@@ -58,17 +65,33 @@ const router = createRouter({
 
 router.beforeEach(async (to, from, next) => {
   const requiresAuth = to.matched.some(record => record.meta.requiresAuth)
+  const requiresGuest = to.matched.some(record => record.meta.requiresGuest)
 
-  if (requiresAuth) {
-    const currentUser = auth.currentUser
+  await new Promise((resolve) => {
+    const unsubscribe = auth.onAuthStateChanged(() => {
+      unsubscribe()
+      resolve()
+    })
+  })
 
-    if (!currentUser) {
-      logInfo('Acceso denegado a ruta protegida: usuario no autenticado')
-      next('/login')
-    } else {
-      logInfo('Acceso concedido a ruta protegida')
-      next()
-    }
+  const currentUser = auth.currentUser
+  const cachedAuth = await authStorage.getAuthData()
+
+  const isAuthenticated = currentUser && cachedAuth
+
+  // Si Firebase tiene sesión pero no hay token local, cerrar sesión
+  if (currentUser && !cachedAuth) {
+    logInfo('Token local expirado, cerrando sesión')
+    await auth.signOut()
+    await authStorage.clearAuthData()
+  }
+
+  if (requiresAuth && !isAuthenticated) {
+    logInfo('Acceso denegado a ruta protegida: usuario no autenticado')
+    next('/login')
+  } else if (requiresGuest && isAuthenticated) {
+    logInfo('Usuario autenticado intentando acceder a ruta de invitados')
+    next('/home')
   } else {
     next()
   }

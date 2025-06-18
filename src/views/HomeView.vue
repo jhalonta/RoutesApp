@@ -52,13 +52,6 @@ const toggleSidebar = () => {
         <div class="max-w-7xl mx-auto">
           <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
             <div class="xl:col-span-2 space-y-6">
-              <!-- Category Filter -->
-              <CategoryFilter
-                  :categories="categories"
-                  :active-category="activeCategory"
-                  @set-category="setActiveCategory"
-              />
-
               <!-- Recommended Places -->
               <RecommendedPlaces />
             </div>

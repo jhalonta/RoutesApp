@@ -212,7 +212,7 @@
             "descripcion": "Sendero de acceso"
           }
         ],
-        "video_recomendado": "https://www.tiktok.com/@visit.tarapoto.agencia/video/7449430973042773253",
+        "video_recomendado": "https://youtu.be/0uQ6GyfboqY?si=kkwyqdz3hJKAApUj",
         "que_hacer": [
           "Bañarse en la piscina natural",
           "Fotografiar el paisaje",
@@ -272,8 +272,8 @@
       "informacion_completa": {
         "descripcion_detallada": "La Catarata Huacamaillo es un tesoro escondido perfecto para los amantes del trekking y la naturaleza. Ubicada en San Antonio de Cumbaza, esta aventura requiere una caminata de aproximadamente 2 horas por senderos selváticos, cruzando pequeños ríos y disfrutando de la rica biodiversidad amazónica. La recompensa es una hermosa catarata de 20 metros con una refrescante poza natural.",
         "ubicacion": {
-          "latitud": -6.5167,
-          "longitud": -76.3833,
+          "latitud": -6.40148,
+          "longitud": -76.39772,
           "direccion": "San Antonio de Cumbaza, San Martín",
           "como_llegar": "30 minutos desde Tarapoto hasta San Antonio de Cumbaza, luego iniciar caminata",
           "google_maps_link": "https://maps.google.com/?q=-6.5167,-76.3833"
@@ -332,6 +332,341 @@
         "mejor_epoca": {
           "recomendada": "Mayo - Octubre (senderos secos)",
           "evitar": "Febrero - Marzo (ríos crecidos)"
+        }
+      },
+      "comentarios": []
+    },
+    {
+      "id": "LUGAR-005",
+      "nombre": "Catarata de Pucayaquillo",
+      "vista_previa": {
+        "descripcion_corta": "Catarata de 20 metros en plena selva, accesible por un corto trekking, ideal para nadar y disfrutar de la naturaleza.",
+        "imagen_principal": "https://tarapoto.tours/wp-content/uploads/2016/07/tour-pucayaquillo-pumarinri-1-768x512.jpg",
+        "calificacion": 4.7,
+        "total_reseñas": 1450,
+        "tiempo_estimado": "4-5 horas",
+        "categorias": ["naturaleza", "aventura", "trekking"],
+        "highlight": "¡Refrescante baño tras una caminata por la selva amazónica!"
+      },
+      "informacion_completa": {
+        "descripcion_detallada": "La Catarata de Pucayaquillo se encuentra a unos 20 km de Tarapoto. Es un destino muy visitado por quienes buscan una caminata corta a través de la selva y un baño revitalizante en la poza natural que forma su caída de 20 metros. El sendero está rodeado de exuberante flora y fauna típica de la Cordillera Escalera.",
+        "ubicacion": {
+          "latitud": -6.4935,
+          "longitud": -76.3480,
+          "direccion": "Ruta Tarapoto-Yurimaguas, San Martín",
+          "como_llegar": "25 minutos en auto desde Tarapoto hasta el puesto de control, luego caminata de 30-40 min por sendero señalizado.",
+          "google_maps_link": "https://maps.app.goo.gl/1Hc8RYLgL3qq4xuV6"
+        },
+        "galeria_imagenes": [
+          {
+            "url": "https://tarapoto.tours/wp-content/uploads/2016/07/pucayaquillo-3.jpg",
+            "descripcion": "Piscina natural con visitantes disfrutando de la cascada"
+          },
+          {
+            "url": "https://media-cdn.tripadvisor.com/media/photo-s/16/05/64/d6/20190108-164125-largejpg.jpg",
+            "descripcion": "Vista frontal de una caída de agua en la selva"
+          },
+          {
+            "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0b/50/78/4e/admiring-the-beauty-of.jpg?w=1200&h=1200&s=1",
+            "descripcion": "Cascada rodeada de vegetación amazónica"
+          },
+          {
+            "url": "https://www.civitatis.com/f/peru/tarapoto/galeria/paisaje-catarata-pucayaquillo.jpg",
+            "descripcion": "Personas en la base de la catarata en excursión guiada"
+          }
+        ],
+        "video_recomendado": "https://youtu.be/5h1NOYLI9Bo?si=BT310tV5PcE2rfOA",
+        "que_hacer": [
+          "Realizar caminata por el sendero selvático",
+          "Observar flora y fauna amazónica",
+          "Bañarse en la poza de la catarata",
+          "Hacer picnic en áreas designadas",
+          "Fotografía de paisajes naturales"
+        ],
+        "horarios_lugar": {
+          "dias": "Todos los días",
+          "horario_general": "08:00 - 16:00",
+          "mejor_momento": "09:00 - 11:00 (menos calor)",
+          "temporada_recomendada": "Junio - Agosto"
+        },
+        "costos_referenciales": {
+          "entrada": "Adultos: S/. 5, Niños: S/. 3",
+          "servicios_adicionales": "Guías locales disponibles por S/. 20-30",
+          "nota": "Precios pueden variar según temporada"
+        },
+        "servicios_disponibles": [
+          "Estacionamiento en la entrada",
+          "Guías locales opcionales",
+          "Senderos señalizados",
+          "Zona de descanso y picnic"
+        ],
+        "recomendaciones": [
+          "Usar calzado antideslizante para el sendero",
+          "Llevar ropa de baño y toalla",
+          "Traer repelente de insectos",
+          "Hidratación personal",
+          "No dejar basura en el área natural"
+        ],
+        "accesibilidad": {
+          "apto_sillas_ruedas": "No",
+          "dificultad_fisica": "Moderada",
+          "apto_para": ["aventureros", "amantes de la naturaleza"]
+        },
+        "mejor_epoca": {
+          "recomendada": "Mayo - Octubre (menos lluvias)",
+          "evitar": "Febrero - Marzo (senderos fangosos)"
+        }
+      },
+      "comentarios": []
+    },
+    {
+      "id": "LUGAR-006",
+      "nombre": "Chazuta: Ruta del Cacao y la Cerámica",
+      "vista_previa": {
+        "descripcion_corta": "Visita Chazuta y descubre el proceso artesanal del cacao fino de aroma y la tradicional cerámica chazutina.",
+        "imagen_principal": "https://aventuras.pe/public/img/galerias/ruta-familiar-61377ab76b.jpg",
+        "calificacion": 4.8,
+        "total_reseñas": 1120,
+        "tiempo_estimado": "Medio día",
+        "categorias": ["cultural", "gastronomía", "artesanía"],
+        "highlight": "¡Degusta chocolate orgánico y aprende técnicas ancestrales de alfarería!"
+      },
+      "informacion_completa": {
+        "descripcion_detallada": "La Ruta del Cacao y la Cerámica en Chazuta es un recorrido imperdible para conocer la cultura local, visitar chacras de cacao orgánico, participar en talleres de elaboración de chocolate y admirar la cerámica tradicional decorada con símbolos ancestrales. Chazuta es considerada la cuna del mejor cacao fino de aroma de la región San Martín.",
+        "ubicacion": {
+          "latitud": -6.5655,
+          "longitud": -76.0742,
+          "direccion": "Chazuta, San Martín",
+          "como_llegar": "Desde Tarapoto, tomar transporte terrestre (1 hora aprox.) vía carretera asfaltada.",
+          "google_maps_link": "https://maps.app.goo.gl/AsuwEYoiB1aArKix9"
+        },
+        "galeria_imagenes": [
+          {
+            "url": "https://aventuras.pe/public/img/tours/la-ruta-del-cacao-en-chazuta-faf2492d97.jpg",
+            "descripcion": "Productor mostrando mazorcas de cacao"
+          },
+          {
+            "url": "https://www.kuritours.com/wp-content/uploads/2021/10/chazuta2.jpg",
+            "descripcion": "Taller artesanal de elaboración de chocolate"
+          },
+          {
+            "url": "https://www.kuritours.com/wp-content/uploads/2021/10/chazuta5.jpg",
+            "descripcion": "Mujer chazutina decorando cerámica tradicional"
+          },
+          {
+            "url": "https://www.ytuqueplanes.com/imagenes//fotos/novedades/meta-Pueblo-de-Chazuta.webp",
+            "descripcion": "Cerámicas terminadas expuestas en taller local"
+          }
+        ],
+        "video_recomendado": "https://youtu.be/ayC5AH9a2HU?si=Q58BDRUBzSbEo167",
+        "que_hacer": [
+          "Visitar chacras de cacao orgánico",
+          "Participar en taller de chocolate artesanal",
+          "Aprender sobre técnicas de cerámica chazutina",
+          "Adquirir chocolates y artesanías locales",
+          "Disfrutar de la hospitalidad de la comunidad"
+        ],
+        "horarios_lugar": {
+          "dias": "Todos los días",
+          "horario_general": "08:00 - 16:00",
+          "mejor_momento": "Mañana (menos calor)",
+          "temporada_recomendada": "Junio - Agosto"
+        },
+        "costos_referenciales": {
+          "entrada": "Visita a chacra y taller: S/. 20 aprox.",
+          "servicios_adicionales": "Compra de productos y souvenirs",
+          "nota": "Consultar disponibilidad con productores locales"
+        },
+        "servicios_disponibles": [
+          "Guías locales",
+          "Taller de chocolate",
+          "Taller de cerámica",
+          "Venta de chocolates y cerámicas",
+          "Baños básicos en talleres"
+        ],
+        "recomendaciones": [
+          "Llevar gorra y bloqueador solar",
+          "Hidratación personal",
+          "Dinero en efectivo para compras locales",
+          "Respeto por la cultura local",
+          "Confirmar horarios con antelación"
+        ],
+        "accesibilidad": {
+          "apto_sillas_ruedas": "Parcial",
+          "dificultad_fisica": "Baja",
+          "apto_para": ["familias", "grupos escolares", "turismo vivencial"]
+        },
+        "mejor_epoca": {
+          "recomendada": "Abril - Octubre (clima seco)",
+          "evitar": "Enero - Marzo (lluvias fuertes)"
+        }
+      },
+      "comentarios": []
+    },
+    {
+      "id": "LUGAR-007",
+      "nombre": "Bosque de las Nuwas (Awajún)",
+      "vista_previa": {
+        "descripcion_corta": "Reserva comunitaria Awajún donde mujeres guardianas transmiten saberes ancestrales y muestran la biodiversidad del bosque.",
+        "imagen_principal": "https://www.bosquedelasnuwas.com/wp-content/uploads/2021/05/infusiones-nuwa-un-recorrido-detras-de-la-produccion.jpg",
+        "calificacion": 4.8,
+        "total_reseñas": 938,
+        "tiempo_estimado": "Medio día",
+        "categorias": ["cultural", "ecoturismo", "vivencial"],
+        "highlight": "¡Conoce la sabiduría de las Nuwas y su bosque sagrado!"
+      },
+      "informacion_completa": {
+        "descripcion_detallada": "El Bosque de las Nuwas es una iniciativa de turismo vivencial gestionada por mujeres Awajún que buscan preservar su cultura y los recursos de su bosque. La visita incluye un recorrido interpretativo donde se explica la medicina tradicional, plantas útiles, artesanías y cuentos ancestrales. La experiencia apoya directamente a la comunidad local y promueve la conservación de la Amazonía.",
+        "ubicacion": {
+          "latitud": -5.733736,
+          "longitud": -77.385785,
+          "direccion": "Comunidad Awajún, Región Amazonas",
+          "como_llegar": "Desde Rioja, tomar transporte a la comunidad (aprox. 45 min en auto). Visitas coordinadas con anticipación.",
+          "google_maps_link": "https://maps.app.goo.gl/J3zRWdfZUjcakaxW8"
+        },
+        "galeria_imagenes": [
+          {
+            "url": "https://images.squarespace-cdn.com/content/v1/58d072963e00bea07a2ca2da/1644530559432-UTNVX23V82TW5ZZZHK1I/5+%281%29.jpg?format=1500w",
+            "descripcion": "Sendero interpretativo dentro del bosque"
+          },
+          {
+            "url": "https://tarapoto.com/wp-content/uploads/2020/06/frutos-exoticos-peru.jpg",
+            "descripcion": "Mujeres Awajún guiando la experiencia"
+          },
+          {
+            "url": "https://www.regionsanmartin.gob.pe/img.jpg?pagina=fotoAlbum&ruta=/FOTOS/NOTICIAS/ALBUM_6795/FOTO_2513.png",
+            "descripcion": "Explicación de plantas medicinales"
+          },
+          {
+            "url": "https://tarapoto.com/wp-content/uploads/2020/06/artesania-awajun.jpg",
+            "descripcion": "Artesanías elaboradas por las Nuwas"
+          }
+        ],
+        "video_recomendado": "https://youtu.be/Zmwwv7XgZ2M?si=r7-KX3CyBM2o2SMg",
+        "que_hacer": [
+          "Recorrer senderos interpretativos",
+          "Aprender sobre plantas medicinales",
+          "Participar en talleres de artesanía Awajún",
+          "Escuchar relatos ancestrales",
+          "Contribuir a la conservación comunitaria"
+        ],
+        "horarios_lugar": {
+          "dias": "Todos los días (previa coordinación)",
+          "horario_general": "08:00 - 15:00",
+          "mejor_momento": "Mañana (temperatura agradable)",
+          "temporada_recomendada": "Junio - Agosto"
+        },
+        "costos_referenciales": {
+          "entrada": "Donación voluntaria o S/. 20 por persona",
+          "servicios_adicionales": "Venta de artesanías locales",
+          "nota": "Reservar con anticipación con la comunidad"
+        },
+        "servicios_disponibles": [
+          "Guías comunitarias",
+          "Taller de artesanía",
+          "Venta de productos locales",
+          "Senderos señalizados",
+          "Área de descanso"
+        ],
+        "recomendaciones": [
+          "Contactar a la comunidad antes de visitar",
+          "Llevar efectivo para artesanías",
+          "Usar ropa cómoda y ligera",
+          "Hidratación y repelente de insectos",
+          "Respetar las normas del bosque sagrado"
+        ],
+        "accesibilidad": {
+          "apto_sillas_ruedas": "No",
+          "dificultad_fisica": "Baja",
+          "apto_para": ["turismo vivencial", "ecoturismo", "familias"]
+        },
+        "mejor_epoca": {
+          "recomendada": "Abril - Octubre (pocas lluvias)",
+          "evitar": "Enero - Marzo (lluvias intensas)"
+        }
+      },
+      "comentarios": []
+    },
+    {
+      "id": "LUGAR-008",
+      "nombre": "Reserva Ecológica Tingana",
+      "vista_previa": {
+        "descripcion_corta": "Área de conservación privada famosa por sus paseos en canoa a remo entre humedales amazónicos, ideal para avistamiento de fauna.",
+        "imagen_principal": "https://tarapoto.com/wp-content/uploads/2020/06/tingana.jpg",
+        "calificacion": 4.9,
+        "total_reseñas": 1780,
+        "tiempo_estimado": "Día completo",
+        "categorias": ["ecoturismo", "naturaleza", "observación de fauna"],
+        "highlight": "¡Silencio y biodiversidad en un ecosistema único!"
+      },
+      "informacion_completa": {
+        "descripcion_detallada": "La Reserva Ecológica Tingana es un humedal protegido manejado por una asociación local que conserva la biodiversidad del Bosque de Renacal. El principal atractivo es navegar silenciosamente en canoa a remo por canales rodeados de árboles renaco y observar aves, monos y flora endémica. Ideal para amantes de la fotografía de naturaleza y la tranquilidad.",
+        "ubicacion": {
+          "latitud": -6.0155,
+          "longitud": -76.9843,
+          "direccion": "Reserva Tingana, Moyobamba, San Martín",
+          "como_llegar": "Desde Moyobamba, traslado terrestre hasta la comunidad de Tingana (1 hora aprox.), luego embarque en canoa.",
+          "google_maps_link": "https://maps.app.goo.gl/f3xLGK1t1XQMXMNeA"
+        },
+        "galeria_imagenes": [
+          {
+            "url": "https://www.peru.travel/Contenido/Experiencia/Imagen/es/1194/1.1/Moyobamba-San-Martin-desktop.jpg",
+            "descripcion": "Paseo en canoa entre árboles renaco"
+          },
+          {
+            "url": "https://www.ikamexpeditions.com.pe/wp-content/uploads/2024/05/20240211_150217-1.jpg",
+            "descripcion": "Observación de aves y fauna silvestre"
+          },
+          {
+            "url": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/foto.aspx?cod=463421",
+            "descripcion": "Guías locales conduciendo la canoa"
+          },
+          {
+            "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/15/6f/fd/screen-9f53b560478abef4.jpg?w=1200&h=-1&s=1",
+            "descripcion": "Paisaje de humedal amazónico en Tingana"
+          }
+        ],
+        "video_recomendado": "https://youtu.be/I38HogA13yw?si=blrYWJQLTOwqdoid",
+        "que_hacer": [
+          "Navegar en canoa a remo por los humedales",
+          "Avistamiento de aves y monos",
+          "Fotografía de flora y fauna",
+          "Degustar comida típica en casas de la comunidad",
+          "Aprender sobre conservación con los guías locales"
+        ],
+        "horarios_lugar": {
+          "dias": "Todos los días (previa reserva)",
+          "horario_general": "06:00 - 16:00",
+          "mejor_momento": "Temprano en la mañana para ver más fauna",
+          "temporada_recomendada": "Junio - Agosto"
+        },
+        "costos_referenciales": {
+          "entrada": "Paseo guiado en canoa: S/. 50 - 70 por persona",
+          "servicios_adicionales": "Almuerzos caseros disponibles con reserva",
+          "nota": "Los ingresos apoyan la conservación comunitaria"
+        },
+        "servicios_disponibles": [
+          "Guías locales",
+          "Canoas a remo",
+          "Áreas de descanso",
+          "Baños básicos en la comunidad",
+          "Almuerzos caseros (previa reserva)"
+        ],
+        "recomendaciones": [
+          "Reservar con anticipación",
+          "Usar ropa cómoda y colores neutros",
+          "Llevar repelente y bloqueador solar",
+          "No hacer ruido para no espantar la fauna",
+          "Llevar cámara con zoom para fotografía de animales"
+        ],
+        "accesibilidad": {
+          "apto_sillas_ruedas": "No",
+          "dificultad_fisica": "Baja",
+          "apto_para": ["ecoturistas", "fotógrafos", "familias"]
+        },
+        "mejor_epoca": {
+          "recomendada": "Mayo - Octubre (nivel óptimo del río)",
+          "evitar": "Febrero - Marzo (crecida de ríos)"
         }
       },
       "comentarios": []

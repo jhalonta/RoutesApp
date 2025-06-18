@@ -1,7 +1,9 @@
 <script setup>
-import { ref, computed } from 'vue';
-import { logInfo, logDebug, logError } from '@/utils/logger';
-import preferencesData from '@/assets/json/preferences-data.json';
+import { computed, watch } from 'vue';
+import { usePreferencesModal } from '@/features/explorer/hooks/use-preferences-modal';
+import CloseButton from '@/features/explorer/components/ui/CloseButton.vue';
+import SelectableCard from '@/features/explorer/components/ui/SelectableCard.vue';
+import SectionTitle from '@/features/explorer/components/ui/SectionTitle.vue';
 
 const props = defineProps({
   modelValue: {
@@ -16,87 +18,50 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue', 'save-preferences']);
 
-const isLoading = ref(false);
+const {
+  isLoading,
+  isSaving,
+  preferences,
+  isValid,
+  categories,
+  durations,
+  difficulties,
+  travelWithOptions,
+  budgets,
+  activities,
+  toggleCategory,
+  toggleActivity,
+  savePreferences,
+  resetPreferences,
+  initializePreferences
+} = usePreferencesModal();
 
-const preferences = ref({
-  categories: [],
-  duration: '',
-  difficulty: '',
-  travelWith: '',
-  budget: '',
-  activities: []
-});
-
-const { categories, durations, difficulties, travelWithOptions, budgets, activities } = preferencesData;
-
-const isValid = computed(() => {
-  return preferences.value.categories.length > 0 &&
-      preferences.value.duration &&
-      preferences.value.difficulty &&
-      preferences.value.travelWith &&
-      preferences.value.budget;
+// Inicializar preferencias cuando se abra el modal
+watch(() => props.modelValue, async (newValue) => {
+  if (newValue) {
+    await initializePreferences();
+  }
 });
 
 const modalWidth = computed(() => {
   return props.sidebarWidth === 'w-72' ? 'lg:left-72' : 'lg:left-20';
 });
 
-const toggleCategory = (categoryId) => {
-  const index = preferences.value.categories.indexOf(categoryId);
-  if (index > -1) {
-    preferences.value.categories.splice(index, 1);
-  } else {
-    preferences.value.categories.push(categoryId);
-  }
-  logDebug(`Categorías seleccionadas: ${preferences.value.categories.join(', ')}`);
-};
-
-const toggleActivity = (activityId) => {
-  const index = preferences.value.activities.indexOf(activityId);
-  if (index > -1) {
-    preferences.value.activities.splice(index, 1);
-  } else {
-    preferences.value.activities.push(activityId);
-  }
-};
-
 const closeModal = () => {
   emit('update:modelValue', false);
 };
 
-const savePreferences = async () => {
-  if (!isValid.value) return;
-
-  isLoading.value = true;
-  logInfo('Guardando preferencias del usuario');
-
+const handleSavePreferences = async () => {
   try {
-    await new Promise(resolve => setTimeout(resolve, 1000));
-
-    emit('save-preferences', {
-      ...preferences.value,
-      timestamp: new Date().toISOString()
-    });
-
-    logInfo('Preferencias guardadas exitosamente');
-    closeModal();
+    const savedPreferences = await savePreferences();
+    if (savedPreferences) {
+      emit('save-preferences', savedPreferences);
+      closeModal();
+    }
   } catch (error) {
-    logError('Error al guardar preferencias: ' + error.message);
-  } finally {
-    isLoading.value = false;
+    // El error ya fue logueado en el store
+    console.error('Error guardando preferencias:', error);
   }
-};
-
-const resetPreferences = () => {
-  preferences.value = {
-    categories: [],
-    duration: '',
-    difficulty: '',
-    travelWith: '',
-    budget: '',
-    activities: []
-  };
-  logDebug('Preferencias reiniciadas');
 };
 </script>
 
@@ -113,15 +78,7 @@ const resetPreferences = () => {
           <!-- Columna del botón de ocultar -->
           <div class="w-20 h-full relative">
             <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent"></div>
-            <button
-                @click="closeModal"
-                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-24 bg-gradient-to-br from-gray-900/90 to-gray-800/90 backdrop-blur-md border border-white/10 rounded-2xl flex items-center justify-center hover:from-gray-800/90 hover:to-gray-700/90 hover:border-white/20 transition-all duration-300 group shadow-2xl hover:shadow-white/10"
-                title="Ocultar preferencias"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white/60 group-hover:text-white transition-all duration-300 group-hover:transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
-              </svg>
-            </button>
+            <CloseButton @click="closeModal" />
           </div>
 
           <!-- Contenedor principal con bordes redondeados -->
@@ -136,8 +93,19 @@ const resetPreferences = () => {
             <!-- Grid pattern de fondo -->
             <div class="absolute inset-0 bg-grid-pattern opacity-5"></div>
 
+            <!-- Contenido del modal con loading state -->
+            <div v-if="isLoading" class="h-full flex items-center justify-center relative z-10">
+              <div class="text-center">
+                <svg class="animate-spin h-12 w-12 mx-auto mb-4 text-purple-500" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <p class="text-gray-400">Cargando tus preferencias...</p>
+              </div>
+            </div>
+
             <!-- Contenido del modal -->
-            <div class="h-full flex flex-col relative z-10">
+            <div v-else class="h-full flex flex-col relative z-10">
               <!-- Header fijo -->
               <div class="bg-gray-900/50 backdrop-blur-xl border-b border-white/10 px-10 py-8 rounded-tl-3xl">
                 <div>
@@ -154,83 +122,49 @@ const resetPreferences = () => {
               <div class="flex-1 overflow-y-auto px-10 py-8 space-y-10 custom-scrollbar">
                 <!-- Categorías -->
                 <div class="space-y-4">
-                  <div class="flex items-center gap-3 mb-6">
-                    <div class="w-1 h-8 bg-gradient-to-b from-purple-500 to-purple-600 rounded-full shadow-lg shadow-purple-500/50"></div>
-                    <h3 class="text-2xl font-semibold text-white">¿Qué tipo de experiencias buscas?</h3>
-                  </div>
+                  <SectionTitle
+                      title="¿Qué tipo de experiencias buscas?"
+                      color="purple"
+                  />
                   <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4">
-                    <button
+                    <SelectableCard
                         v-for="category in categories"
                         :key="category.id"
+                        :is-selected="preferences.categories.includes(category.id)"
+                        :label="category.name"
+                        :icon="category.icon"
+                        :icon-color="category.color"
+                        :gradient="category.gradient"
                         @click="toggleCategory(category.id)"
-                        :class="[
-                        'relative p-6 rounded-2xl border-2 transition-all duration-300 group overflow-hidden transform hover:scale-105',
-                        preferences.categories.includes(category.id)
-                          ? 'bg-gradient-to-br border-white/20 shadow-2xl'
-                          : 'bg-gray-800/50 border-gray-700/50 hover:border-gray-600 hover:bg-gray-800/80'
-                      ]"
-                    >
-                      <div
-                          v-if="preferences.categories.includes(category.id)"
-                          :class="['absolute inset-0 bg-gradient-to-br opacity-20 animate-pulse', category.gradient]"
-                      ></div>
-                      <div
-                          class="w-12 h-12 mb-3 mx-auto transition-all duration-300 relative z-10"
-                          :style="{
-                          color: preferences.categories.includes(category.id) ? '#ffffff' : category.color,
-                          transform: preferences.categories.includes(category.id) ? 'scale(1.1)' : 'scale(1)'
-                        }"
-                          v-html="category.icon"
-                      ></div>
-                      <div :class="[
-                        'text-sm font-medium transition-all duration-300 relative z-10',
-                        preferences.categories.includes(category.id) ? 'text-white' : 'text-gray-300 group-hover:text-white'
-                      ]">{{ category.name }}</div>
-                      <div
-                          v-if="preferences.categories.includes(category.id)"
-                          class="absolute top-2 right-2 w-2 h-2 bg-white rounded-full animate-pulse"
-                      ></div>
-                    </button>
+                    />
                   </div>
                 </div>
 
                 <!-- Duración -->
                 <div class="space-y-4">
-                  <div class="flex items-center gap-3 mb-6">
-                    <div class="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full shadow-lg shadow-blue-500/50"></div>
-                    <h3 class="text-2xl font-semibold text-white">¿Cuánto tiempo dispones?</h3>
-                  </div>
+                  <SectionTitle
+                      title="¿Cuánto tiempo dispones?"
+                      color="blue"
+                  />
                   <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <button
+                    <SelectableCard
                         v-for="duration in durations"
                         :key="duration.id"
+                        :is-selected="preferences.duration === duration.id"
+                        :label="duration.name"
+                        :emoji="duration.icon"
+                        :overlay-gradient="duration.color"
                         @click="preferences.duration = duration.id"
-                        :class="[
-                        'relative p-6 rounded-2xl border-2 transition-all duration-300 group overflow-hidden transform hover:scale-105',
-                        preferences.duration === duration.id
-                          ? 'bg-gradient-to-br border-white/20 shadow-2xl'
-                          : 'bg-gray-800/50 border-gray-700/50 hover:border-gray-600 hover:bg-gray-800/80'
-                      ]"
-                    >
-                      <div
-                          v-if="preferences.duration === duration.id"
-                          :class="['absolute inset-0 bg-gradient-to-br opacity-20 animate-pulse', duration.color]"
-                      ></div>
-                      <div class="text-3xl mb-2 relative z-10 transform transition-transform duration-300 group-hover:scale-110">{{ duration.icon }}</div>
-                      <div :class="[
-                        'text-base font-medium relative z-10',
-                        preferences.duration === duration.id ? 'text-white' : 'text-gray-300 group-hover:text-white'
-                      ]">{{ duration.name }}</div>
-                    </button>
+                    />
                   </div>
                 </div>
 
                 <!-- Dificultad -->
                 <div class="space-y-4">
-                  <div class="flex items-center gap-3 mb-6">
-                    <div class="w-1 h-8 bg-gradient-to-b from-emerald-500 to-emerald-600 rounded-full shadow-lg shadow-emerald-500/50"></div>
-                    <h3 class="text-2xl font-semibold text-white">¿Cuál es tu nivel de actividad física?</h3>
-                  </div>
+                  <SectionTitle
+                      title="¿Cuál es tu nivel de actividad física?"
+                      color="emerald"
+                  />
                   <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <button
                         v-for="diff in difficulties"
@@ -263,41 +197,29 @@ const resetPreferences = () => {
 
                 <!-- Con quién viajas -->
                 <div class="space-y-4">
-                  <div class="flex items-center gap-3 mb-6">
-                    <div class="w-1 h-8 bg-gradient-to-b from-pink-500 to-pink-600 rounded-full shadow-lg shadow-pink-500/50"></div>
-                    <h3 class="text-2xl font-semibold text-white">¿Con quién viajas?</h3>
-                  </div>
+                  <SectionTitle
+                      title="¿Con quién viajas?"
+                      color="pink"
+                  />
                   <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
-                    <button
+                    <SelectableCard
                         v-for="option in travelWithOptions"
                         :key="option.id"
+                        :is-selected="preferences.travelWith === option.id"
+                        :label="option.name"
+                        :emoji="option.icon"
+                        :overlay-gradient="option.gradient"
                         @click="preferences.travelWith = option.id"
-                        :class="[
-                        'relative p-6 rounded-2xl border-2 transition-all duration-300 group overflow-hidden transform hover:scale-105',
-                        preferences.travelWith === option.id
-                          ? 'bg-gradient-to-br border-white/20 shadow-2xl'
-                          : 'bg-gray-800/50 border-gray-700/50 hover:border-gray-600 hover:bg-gray-800/80'
-                      ]"
-                    >
-                      <div
-                          v-if="preferences.travelWith === option.id"
-                          :class="['absolute inset-0 bg-gradient-to-br opacity-20 animate-pulse', option.gradient]"
-                      ></div>
-                      <div class="text-3xl mb-2 relative z-10 transform transition-transform duration-300 group-hover:scale-110">{{ option.icon }}</div>
-                      <div :class="[
-                        'text-base font-medium relative z-10',
-                        preferences.travelWith === option.id ? 'text-white' : 'text-gray-300 group-hover:text-white'
-                      ]">{{ option.name }}</div>
-                    </button>
+                    />
                   </div>
                 </div>
 
                 <!-- Presupuesto -->
                 <div class="space-y-4">
-                  <div class="flex items-center gap-3 mb-6">
-                    <div class="w-1 h-8 bg-gradient-to-b from-amber-500 to-amber-600 rounded-full shadow-lg shadow-amber-500/50"></div>
-                    <h3 class="text-2xl font-semibold text-white">¿Cuál es tu presupuesto por persona?</h3>
-                  </div>
+                  <SectionTitle
+                      title="¿Cuál es tu presupuesto por persona?"
+                      color="amber"
+                  />
                   <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <button
                         v-for="budget in budgets"
@@ -333,35 +255,21 @@ const resetPreferences = () => {
 
                 <!-- Actividades -->
                 <div class="space-y-4">
-                  <div class="flex items-center gap-3 mb-6">
-                    <div class="w-1 h-8 bg-gradient-to-b from-teal-500 to-teal-600 rounded-full shadow-lg shadow-teal-500/50"></div>
-                    <h3 class="text-2xl font-semibold text-white">
-                      Actividades de interés
-                      <span class="text-base font-normal text-gray-500 ml-2">(opcional)</span>
-                    </h3>
-                  </div>
+                  <SectionTitle
+                      title="Actividades de interés"
+                      subtitle="(opcional)"
+                      color="teal"
+                  />
                   <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                    <button
+                    <SelectableCard
                         v-for="activity in activities"
                         :key="activity.id"
+                        :is-selected="preferences.activities.includes(activity.id)"
+                        :label="activity.name"
+                        :emoji="activity.icon"
+                        :overlay-gradient="activity.gradient"
                         @click="toggleActivity(activity.id)"
-                        :class="[
-                        'relative p-5 rounded-2xl border-2 transition-all duration-300 group overflow-hidden transform hover:scale-105',
-                        preferences.activities.includes(activity.id)
-                          ? 'bg-gradient-to-br border-white/20 shadow-2xl'
-                          : 'bg-gray-800/50 border-gray-700/50 hover:border-gray-600 hover:bg-gray-800/80'
-                      ]"
-                    >
-                      <div
-                          v-if="preferences.activities.includes(activity.id)"
-                          :class="['absolute inset-0 bg-gradient-to-br opacity-20 animate-pulse', activity.gradient]"
-                      ></div>
-                      <div class="text-2xl mb-2 relative z-10 transform transition-transform duration-300 group-hover:scale-110">{{ activity.icon }}</div>
-                      <div :class="[
-                        'text-sm font-medium relative z-10',
-                        preferences.activities.includes(activity.id) ? 'text-white' : 'text-gray-300 group-hover:text-white'
-                      ]">{{ activity.name }}</div>
-                    </button>
+                    />
                   </div>
                 </div>
               </div>
@@ -377,20 +285,20 @@ const resetPreferences = () => {
                   </button>
                   <div class="flex items-center gap-4">
                     <button
-                        @click="savePreferences"
-                        :disabled="!isValid || isLoading"
+                        @click="handleSavePreferences"
+                        :disabled="!isValid || isSaving"
                         :class="[
                         'px-8 py-3 rounded-xl font-semibold transition-all duration-300 flex items-center gap-3 text-base transform',
-                        isValid && !isLoading
+                        isValid && !isSaving
                           ? 'bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:from-purple-700 hover:to-blue-700 shadow-2xl hover:shadow-purple-500/30 hover:scale-105'
                           : 'bg-gray-800 text-gray-500 cursor-not-allowed'
                       ]"
                     >
-                      <svg v-if="isLoading" class="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
+                      <svg v-if="isSaving" class="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                       </svg>
-                      <span>{{ isLoading ? 'Guardando...' : 'Guardar preferencias' }}</span>
+                      <span>{{ isSaving ? 'Guardando...' : 'Guardar preferencias' }}</span>
                     </button>
                   </div>
                 </div>
@@ -469,178 +377,6 @@ const resetPreferences = () => {
 .animate-gradient {
   background-size: 200% 200%;
   animation: gradient 4s ease infinite;
-}
-
-.icon-stroke {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: draw 2s ease forwards;
-}
-
-.icon-pulse {
-  animation: pulse-icon 2s ease infinite;
-}
-
-.icon-clock {
-  transform-origin: center;
-  animation: rotate-clock 3s ease infinite;
-}
-
-.icon-arrow {
-  animation: arrow-move 2s ease infinite;
-}
-
-.icon-accent {
-  animation: fade-accent 2s ease infinite;
-}
-
-.icon-head {
-  animation: nod 3s ease infinite;
-}
-
-.icon-body {
-  animation: sway 3s ease infinite;
-}
-
-.icon-child {
-  animation: bounce-child 2s ease infinite;
-}
-
-.icon-trail {
-  stroke-dasharray: 100;
-  animation: trail-draw 3s ease infinite;
-}
-
-.icon-peak {
-  animation: peak-grow 3s ease infinite;
-}
-
-.icon-hiker {
-  animation: hike-move 3s ease infinite;
-}
-
-.icon-legs {
-  animation: walk 1s ease infinite;
-}
-
-button:hover .icon-stroke {
-  animation: draw 1s ease forwards;
-}
-
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes pulse-icon {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.1);
-    opacity: 0.8;
-  }
-}
-
-@keyframes rotate-clock {
-  0%, 100% {
-    transform: rotate(0deg);
-  }
-  50% {
-    transform: rotate(180deg);
-  }
-}
-
-@keyframes arrow-move {
-  0%, 100% {
-    transform: translate(0, 0);
-  }
-  50% {
-    transform: translate(2px, -2px);
-  }
-}
-
-@keyframes fade-accent {
-  0%, 100% {
-    opacity: 0.5;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-@keyframes nod {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  25% {
-    transform: translateY(-2px);
-  }
-  75% {
-    transform: translateY(2px);
-  }
-}
-
-@keyframes sway {
-  0%, 100% {
-    transform: translateX(0);
-  }
-  25% {
-    transform: translateX(-1px);
-  }
-  75% {
-    transform: translateX(1px);
-  }
-}
-
-@keyframes bounce-child {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-3px);
-  }
-}
-
-@keyframes trail-draw {
-  0% {
-    stroke-dashoffset: 100;
-  }
-  50% {
-    stroke-dashoffset: 0;
-  }
-  100% {
-    stroke-dashoffset: -100;
-  }
-}
-
-@keyframes peak-grow {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
-  }
-}
-
-@keyframes hike-move {
-  0%, 100% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(3px);
-  }
-}
-
-@keyframes walk {
-  0%, 100% {
-    transform: scaleX(1);
-  }
-  50% {
-    transform: scaleX(0.95);
-  }
 }
 
 .custom-scrollbar {

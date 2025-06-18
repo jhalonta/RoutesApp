@@ -1,7 +1,7 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 import LightfmService from '@/features/explorer/services/lightfm-service';
-import { downloadModelFile } from '@/features/explorer/utils/model-file-handler';
+import { downloadModelFile, loadModelFromImport } from '@/features/explorer/utils/model-file-handler';
 import { logInfo, logError, logDebug } from '@/utils/logger';
 import datosData from '@/assets/json/datos.json';
 import preferencesData from '@/assets/json/preferences-data.json';
@@ -23,6 +23,9 @@ const showTestResults = ref(false);
 const currentModel = ref(null);
 const currentModelFile = ref('');
 const isLoadingModel = ref(false);
+const testCounter = ref(0);
+
+let lightfmServiceInstance = null;
 
 const isDevelopment = import.meta.env.DEV;
 const modelLoaded = computed(() => currentModel.value !== null);
@@ -33,6 +36,13 @@ setTimeout(() => {
 
 onMounted(async () => {
   await loadModelFromAssets();
+});
+
+onBeforeUnmount(() => {
+  if (lightfmServiceInstance) {
+    lightfmServiceInstance.cleanup();
+    lightfmServiceInstance = null;
+  }
 });
 
 const addLog = (message, type = 'info') => {
@@ -55,17 +65,15 @@ const loadModelFromAssets = async () => {
   try {
     addLog('Cargando modelo pre-entrenado...');
 
-    if (!lightfmModelData) {
-      throw new Error('No se encontró el modelo');
-    }
+    const modelData = loadModelFromImport(lightfmModelData);
 
-    currentModel.value = lightfmModelData;
-    currentModelFile.value = 'lightfm-model.json (assets)';
+    currentModel.value = modelData;
+    currentModelFile.value = 'lightfm-model.json';
 
     addLog('Modelo cargado exitosamente');
-    addLog(`Versión: ${lightfmModelData.version}`);
-    addLog(`Fecha: ${new Date(lightfmModelData.timestamp).toLocaleString()}`);
-    addLog(`Config: ${lightfmModelData.config.epochs} épocas`);
+    addLog(`Versión: ${modelData.version}`);
+    addLog(`Fecha: ${new Date(modelData.timestamp).toLocaleString()}`);
+    addLog(`Config: ${modelData.config.epochs} épocas`);
 
     trainingSatus.value = 'success';
 
@@ -91,7 +99,7 @@ const startTraining = async () => {
 
   try {
     addLog('Iniciando entrenamiento del modelo LightFM...');
-    addLog('MODO DESARROLLO - Recuerda actualizar el modelo en assets');
+    addLog('MODO DESARROLLO - El modelo se descargará automáticamente');
 
     addLog('Cargando datos de destinos turísticos...');
     progress.value = 10;
@@ -123,6 +131,7 @@ const startTraining = async () => {
 
     progress.value = 90;
 
+    // Descarga automática
     const filename = downloadModelFile(modelData, 'lightfm-model.json');
 
     currentModel.value = modelData;
@@ -132,12 +141,14 @@ const startTraining = async () => {
 
     addLog('===================================');
     addLog('ENTRENAMIENTO COMPLETADO');
-    addLog(`Archivo descargado: ${filename}`);
+    addLog(`Archivo descargado automáticamente: ${filename}`);
     addLog('PASOS SIGUIENTES:');
     addLog('1. Mueve el archivo a src/assets/json/');
     addLog('2. Reemplaza el lightfm-model.json existente');
     addLog('3. Reinicia el servidor de desarrollo');
     addLog('===================================');
+
+    lightfmService.cleanup();
 
   } catch (err) {
     error.value = err.message;
@@ -193,6 +204,7 @@ const runTest = async () => {
   error.value = null;
   testResults.value = [];
   showTestResults.value = false;
+  testCounter.value++;
 
   try {
     const randomPrefs = generateRandomPreferences();
@@ -206,18 +218,22 @@ const runTest = async () => {
     addLog(`Viaja con: ${randomPrefs.travelWith}`);
     addLog(`Presupuesto: ${randomPrefs.budget}`);
 
-    const lightfmService = new LightfmService();
+    if (lightfmServiceInstance) {
+      lightfmServiceInstance.cleanup();
+    }
+
+    lightfmServiceInstance = new LightfmService();
     const destinations = datosData.destinos_turisticos;
 
-    const imported = await lightfmService.importModel(currentModel.value);
+    const imported = await lightfmServiceInstance.importModel(currentModel.value);
     if (!imported) {
       throw new Error('Error importando modelo');
     }
 
-    lightfmService.destinations = destinations;
+    lightfmServiceInstance.setDestinations(destinations);
 
     addLog('Ejecutando predicciones...');
-    const recommendations = await lightfmService.recommend(randomPrefs, 5);
+    const recommendations = await lightfmServiceInstance.recommend(randomPrefs, 5);
 
     const resultsWithDetails = recommendations.map(rec => {
       const destination = destinations.find(d => d.id === rec.id);
@@ -240,6 +256,10 @@ const runTest = async () => {
 };
 
 const reloadModel = async () => {
+  if (lightfmServiceInstance) {
+    lightfmServiceInstance.cleanup();
+    lightfmServiceInstance = null;
+  }
   currentModel.value = null;
   testResults.value = [];
   showTestResults.value = false;
@@ -306,13 +326,17 @@ const reloadModel = async () => {
               </div>
 
               <!-- Información del modelo actual -->
-              <div v-if="currentModelFile && modelLoaded" class="mb-3 p-2 bg-[#0D1119]/50 rounded-lg">
-                <span class="text-[#6A7280] text-xs">Modelo actual: </span>
-                <span class="text-[#7F63A0] text-xs font-medium">{{ currentModelFile }}</span>
+              <div v-if="currentModelFile && modelLoaded" class="mb-4 p-3 bg-[#0D1119]/50 rounded-lg flex items-center gap-3">
+                <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="text-green-400 text-sm">Modelo cargado correctamente</span>
+                <span class="text-[#6A7280]">•</span>
+                <span class="text-[#A8BBCF] text-sm">{{ currentModelFile }}</span>
               </div>
 
               <!-- Botones de acción -->
-              <div class="grid grid-cols-3 gap-3 mb-4">
+              <div :class="isDevelopment ? 'grid-cols-3' : 'grid-cols-2'" class="grid gap-3 mb-4">
                 <button
                     v-if="isDevelopment"
                     @click="startTraining"
@@ -330,7 +354,6 @@ const reloadModel = async () => {
                 <button
                     @click="runTest"
                     :disabled="isTesting || !modelLoaded"
-                    :class="isDevelopment ? '' : 'col-span-2'"
                     class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-br from-[#2A8AD4] to-[#1C5690] text-white text-sm font-medium transition-all duration-300 hover:shadow-lg hover:shadow-[#2A8AD4]/25 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <svg v-if="!isTesting" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -369,16 +392,7 @@ const reloadModel = async () => {
                 </div>
               </div>
 
-              <!-- Estados -->
-              <div v-if="trainingSatus === 'success' && modelLoaded" class="bg-green-500/10 border border-green-500/30 rounded-lg p-3">
-                <div class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  <span class="text-green-400 text-sm font-medium">Modelo cargado correctamente</span>
-                </div>
-              </div>
-
+              <!-- Estados de error -->
               <div v-if="error" class="bg-red-500/10 border border-red-500/30 rounded-lg p-3">
                 <div class="flex items-start gap-2">
                   <svg class="w-4 h-4 text-red-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -534,23 +548,5 @@ const reloadModel = async () => {
 .animate-shimmer {
   animation: shimmer 2s infinite;
   background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-}
-
-.overflow-y-auto::-webkit-scrollbar {
-  width: 6px;
-}
-
-.overflow-y-auto::-webkit-scrollbar-track {
-  background: rgba(13, 17, 25, 0.5);
-  border-radius: 3px;
-}
-
-.overflow-y-auto::-webkit-scrollbar-thumb {
-  background: #3A3E4D;
-  border-radius: 3px;
-}
-
-.overflow-y-auto::-webkit-scrollbar-thumb:hover {
-  background: #4A4E5D;
 }
 </style>
