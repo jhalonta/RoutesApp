@@ -168,6 +168,25 @@ class AuthStorage {
     async clearAuthData() {
         this.removeItem('auth-token');
         this.removeItem('user-id');
+        this.removeItem('user-data');
+    }
+
+    async saveUserData(userData) {
+        await this.setItem('user-data', userData, 1440);
+    }
+
+    async getUserData() {
+        return await this.getItem('user-data');
+    }
+
+    async updateUserData(updates) {
+        const currentData = await this.getUserData();
+        if (currentData) {
+            const updatedData = { ...currentData, ...updates };
+            await this.saveUserData(updatedData);
+            return updatedData;
+        }
+        return null;
     }
 }
 

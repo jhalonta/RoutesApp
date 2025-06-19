@@ -9,11 +9,11 @@ import MobileTransport from '@/features/explorer/components/composite/home/Mobil
 import MobileNavigation from '@/features/explorer/components/composite/home/MobileNavigation.vue';
 import SearchInput from '@/features/explorer/components/ui/SearchInput.vue';
 import { useCategories } from '@/features/explorer/hooks/use-categories';
-import { useSearch } from '@/features/explorer/hooks/use-search';
+import { useSearchStore } from '@/features/explorer/stores/search-store';
 import { logInfo } from '@/utils/logger';
 
 const { activeCategory, setActiveCategory, categories } = useCategories();
-const { searchQuery, handleSearch } = useSearch();
+const searchStore = useSearchStore();
 const sidebarOpen = ref(true);
 
 onMounted(() => {
@@ -33,8 +33,8 @@ const toggleSidebar = () => {
     <!-- Mobile Search -->
     <div class="md:hidden px-4 pt-4 pb-2">
       <SearchInput
-          v-model="searchQuery"
-          @search="handleSearch"
+          v-model="searchStore.searchQuery"
+          @search="searchStore.handleSearch"
           placeholder="Hola, ¿a dónde vamos?"
           class="w-full"
       />

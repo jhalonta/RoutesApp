@@ -1,36 +1,64 @@
-import { ref, onMounted } from 'vue';
-//import { userService } from '@/features/explorer/services/user-service';
+import { ref, computed, onMounted } from 'vue';
+import { useAuth } from '@/hooks/use-auth';
 import { logInfo, logError } from '@/utils/logger';
 
 export function useUser() {
-    const currentUser = ref({
-        displayName: 'Usuario'
-    });
-
+    const { logout: authLogout, loading: authLoading, getStoredUserData } = useAuth();
+    const userData = ref(null);
     const loading = ref(false);
+    const error = ref(null);
 
-    onMounted(async () => {
-        await getCurrentUser();
-    });
+    const currentUser = computed(() => userData.value);
 
-    const getCurrentUser = async () => {
+    const loadUserData = async () => {
+        loading.value = true;
+        error.value = null;
+
         try {
-            loading.value = true;
-            const userData = await userService.getCurrentUser();
-            if (userData) {
-                currentUser.value = userData;
-                logInfo('Datos de usuario cargados');
+            const storedData = await getStoredUserData();
+            if (storedData) {
+                userData.value = storedData;
+                logInfo('Datos de usuario cargados correctamente');
             }
-        } catch (error) {
-            logError('Error al cargar datos de usuario: ' + error.message);
+        } catch (err) {
+            error.value = 'Error al cargar los datos del usuario';
+            logError('Error cargando datos de usuario: ' + err.message);
         } finally {
             loading.value = false;
         }
     };
 
+    const logout = async () => {
+        await authLogout();
+        userData.value = null;
+    };
+
+    const updateUserData = async (updates) => {
+        try {
+            const authStorage = (await import('@/storage/auth-storage')).default;
+            const updatedData = await authStorage.updateUserData(updates);
+            if (updatedData) {
+                userData.value = updatedData;
+                logInfo('Datos de usuario actualizados');
+            }
+            return updatedData;
+        } catch (err) {
+            error.value = 'Error al actualizar datos del usuario';
+            logError('Error actualizando datos de usuario: ' + err.message);
+            return null;
+        }
+    };
+
+    onMounted(() => {
+        loadUserData();
+    });
+
     return {
         currentUser,
-        loading,
-        getCurrentUser
+        loading: computed(() => loading.value || authLoading.value),
+        error,
+        loadUserData,
+        updateUserData,
+        logout
     };
 }

@@ -3,28 +3,51 @@ import { ref, watch, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { usePlaces } from '@/features/explorer/hooks/use-places.js';
 import { usePreferencesStore } from '@/features/explorer/stores/preferences-store';
+import { useSearchStore } from '@/features/explorer/stores/search-store';
 import { logInfo } from '@/utils/logger.js';
 
 const ITEMS_PER_PAGE = 12;
 
 const router = useRouter();
 const preferencesStore = usePreferencesStore();
+const searchStore = useSearchStore();
 const { recommendedPlaces, loading, error, refreshRecommendations } = usePlaces();
 
 const visibleCount = ref(ITEMS_PER_PAGE);
 const isRefreshing = ref(false);
 
-// Computed para verificar si hay recomendaciones válidas
+const displayPlaces = computed(() => {
+  if (searchStore.isActive && searchStore.searchResults) {
+    return searchStore.searchResults;
+  }
+  return recommendedPlaces.value || [];
+});
+
+const displayTitle = computed(() => {
+  if (searchStore.isActive) {
+    const resultsCount = searchStore.searchResults?.length || 0;
+    return resultsCount > 0
+        ? `Encontramos ${resultsCount} lugares para ti`
+        : 'No encontramos resultados';
+  }
+  return 'Sigue explorando y creando recuerdos inolvidables';
+});
+
 const hasValidRecommendations = computed(() => {
-  return recommendedPlaces.value && recommendedPlaces.value.length > 0;
+  return displayPlaces.value && Array.isArray(displayPlaces.value) && displayPlaces.value.length > 0;
 });
 
-// Lista paginada
 const visiblePlaces = computed(() => {
-  return recommendedPlaces.value.slice(0, visibleCount.value);
+  if (!displayPlaces.value || !Array.isArray(displayPlaces.value)) {
+    return [];
+  }
+  return displayPlaces.value.slice(0, visibleCount.value);
 });
 
-// Watcher para cambios en preferencias
+const placesCount = computed(() => {
+  return displayPlaces.value?.length || 0;
+});
+
 watch(
     () => preferencesStore.preferences,
     async (newPreferences, oldPreferences) => {
@@ -36,7 +59,6 @@ watch(
     { deep: true }
 );
 
-// Watcher para cambios en el estado de validez de preferencias
 watch(
     () => preferencesStore.isValid,
     async (isValid) => {
@@ -47,14 +69,12 @@ watch(
     }
 );
 
-// Reset visibleCount cuando las recomendaciones cambian
-watch(recommendedPlaces, () => {
+watch(displayPlaces, () => {
   visibleCount.value = ITEMS_PER_PAGE;
 });
 
-// Función reactiva para refrescar recomendaciones
 const refreshRecommendationsReactive = async () => {
-  if (isRefreshing.value) return;
+  if (isRefreshing.value || searchStore.isActive) return;
 
   isRefreshing.value = true;
   try {
@@ -74,11 +94,10 @@ const goToPlace = (placeId) => {
 };
 
 const loadMore = () => {
-  if (isRefreshing.value) return;
+  if (isRefreshing.value || searchStore.isSearching) return;
   visibleCount.value += ITEMS_PER_PAGE;
 };
 
-// Función para obtener las clases CSS según el ranking de LightFM
 const getCardClasses = (place) => {
   const baseClasses = "rounded-2xl shadow-lg overflow-hidden cursor-pointer transition-all duration-500 transform";
   const ranking = place.lightfmRanking || 999;
@@ -94,12 +113,11 @@ const getCardClasses = (place) => {
   }
 };
 
-// Función para obtener el indicador de ranking
 const getRankingIndicator = (place) => {
   const ranking = place.lightfmRanking || 999;
 
   if (ranking === 1) {
-    return { icon: '👑', label: '1º' };
+    return { icon: '🥇', label: '1º' };
   } else if (ranking === 2) {
     return { icon: '🥈', label: '2º' };
   } else if (ranking === 3) {
@@ -112,16 +130,16 @@ const getRankingIndicator = (place) => {
 <template>
   <div class="mt-1">
     <h2 class="text-2xl font-bold text-[#E2E8F0] mb-6 leading-relaxed">
-      Sigue explorando y creando recuerdos inolvidables
+      {{ displayTitle }}
     </h2>
 
-    <div v-if="loading || isRefreshing" class="flex flex-col items-center justify-center my-8">
+    <div v-if="loading || isRefreshing || searchStore.isSearching" class="flex flex-col items-center justify-center my-8">
       <svg class="animate-spin h-8 w-8 text-[#2A8AD4] mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
       </svg>
       <p class="text-[#A8BBCF] text-sm">
-        {{ isRefreshing ? 'Actualizando recomendaciones...' : 'Cargando lugares...' }}
+        {{ searchStore.isSearching ? 'Buscando lugares...' : isRefreshing ? 'Actualizando recomendaciones...' : 'Cargando lugares...' }}
       </p>
     </div>
 
@@ -129,16 +147,24 @@ const getRankingIndicator = (place) => {
       {{ error }}
     </div>
 
+    <div v-else-if="searchStore.isActive && !hasValidRecommendations" class="text-center py-12">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-[#3A3E4D] mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <p class="text-[#A8BBCF] text-lg mb-2">No encontramos lugares que coincidan con tu búsqueda</p>
+      <p class="text-[#8B9AB2] text-sm">Intenta con otros términos</p>
+    </div>
+
     <div v-else-if="hasValidRecommendations" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
       <div
           v-for="place in visiblePlaces"
-          :key="`${place.id}-${place.lightfmRanking || 'default'}`"
+          :key="`${place.id}-${searchStore.isActive ? 'search' : 'recommend'}`"
           @click="goToPlace(place.id)"
           :class="getCardClasses(place)"
           class="relative group"
       >
         <div
-            v-if="getRankingIndicator(place)"
+            v-if="getRankingIndicator(place) && !searchStore.isActive"
             class="absolute top-3 left-3 z-20 bg-[#1C1F26]/80 backdrop-blur-sm rounded-full p-2 flex items-center gap-2 border border-white/10"
         >
           <span class="text-lg">{{ getRankingIndicator(place).icon }}</span>
@@ -146,7 +172,7 @@ const getRankingIndicator = (place) => {
         </div>
 
         <div
-            v-if="place.lightfmRanking === 1"
+            v-if="place.lightfmRanking === 1 && !searchStore.isActive"
             class="absolute top-3 right-3 z-10 bg-[#2A8AD4] text-white px-3 py-1 rounded-full text-xs font-bold"
         >
           ⭐ TOP
@@ -161,7 +187,7 @@ const getRankingIndicator = (place) => {
           >
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
           <div
-              v-if="place.lightfmRanking <= 3"
+              v-if="place.lightfmRanking <= 3 && !searchStore.isActive"
               class="absolute inset-0 bg-gradient-to-t from-transparent via-white/3 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
           ></div>
           <div class="absolute bottom-3 left-3 flex items-center">
@@ -202,7 +228,7 @@ const getRankingIndicator = (place) => {
         </div>
 
         <div
-            v-if="place.lightfmRanking <= 3"
+            v-if="place.lightfmRanking <= 3 && !searchStore.isActive"
             class="absolute inset-0 border-2 border-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
             :class="{
             'border-[#2A8AD4]/50': place.lightfmRanking === 1,
@@ -213,7 +239,7 @@ const getRankingIndicator = (place) => {
       </div>
     </div>
 
-    <div v-else class="text-center py-12">
+    <div v-else-if="!searchStore.isActive" class="text-center py-12">
       <p class="text-[#A8BBCF] text-lg mb-2">No hay lugares disponibles</p>
       <p class="text-[#8B9AB2] text-sm mb-4">Ajusta tus preferencias para obtener mejores recomendaciones</p>
       <button
@@ -225,7 +251,7 @@ const getRankingIndicator = (place) => {
       </button>
     </div>
 
-    <div v-if="hasValidRecommendations && visibleCount < recommendedPlaces.length" class="mt-12 text-center">
+    <div v-if="hasValidRecommendations && visibleCount < placesCount" class="mt-12 text-center">
       <button
           @click="loadMore"
           class="px-8 py-3 text-sm bg-gradient-to-r from-[#141822] to-[#1A1F2E] text-[#C7B8E0] rounded-xl hover:from-[#1A1F2E] hover:to-[#1F2433] transition-all duration-300 flex items-center justify-center mx-auto border border-[#3A3E4D]/30 hover:border-[#4A5E7D] shadow-lg hover:shadow-xl transform hover:scale-105"

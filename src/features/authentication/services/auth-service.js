@@ -13,7 +13,14 @@ export const loginWithEmail = async (email, password) => {
         const userCredential = await signInWithEmailAndPassword(auth, email, password);
         const token = await userCredential.user.getIdToken();
 
+        const userData = {
+            uid: userCredential.user.uid,
+            email: userCredential.user.email,
+            name: userCredential.user.displayName || ''
+        };
+
         await authStorage.saveAuthData(token, userCredential.user.uid);
+        await authStorage.saveUserData(userData);
 
         logInfo('Usuario ha iniciado sesión correctamente');
         return { success: true, user: userCredential.user };
@@ -32,7 +39,15 @@ export const registerWithEmail = async (nombre, email, password) => {
         });
 
         const token = await userCredential.user.getIdToken();
+
+        const userData = {
+            uid: userCredential.user.uid,
+            email: userCredential.user.email,
+            name: nombre
+        };
+
         await authStorage.saveAuthData(token, userCredential.user.uid);
+        await authStorage.saveUserData(userData);
 
         logInfo('Usuario registrado correctamente');
         return { success: true, user: userCredential.user };
@@ -46,6 +61,7 @@ export const logout = async () => {
     try {
         await signOut(auth);
         await authStorage.clearAuthData();
+        await authStorage.clearUserData();
         logInfo('Usuario ha cerrado sesión correctamente');
         return { success: true };
     } catch (error) {
@@ -75,6 +91,10 @@ export const getAuthErrorMessage = (error) => {
 
 export const getStoredAuthData = async () => {
     return await authStorage.getAuthData();
+};
+
+export const getStoredUserData = async () => {
+    return await authStorage.getUserData();
 };
 
 export const refreshToken = async () => {

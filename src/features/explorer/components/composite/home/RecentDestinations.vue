@@ -2,10 +2,23 @@
 import { useRouter } from 'vue-router';
 import { useUser } from '@/features/explorer/hooks/use-user.js';
 import { useDestinations } from '@/features/explorer/hooks/use-destinations.js';
+import { computed } from 'vue';
 
 const router = useRouter();
 const { currentUser } = useUser();
 const { recentDestinations } = useDestinations();
+
+const userName = computed(() => {
+  return currentUser.value?.name || currentUser.value?.email?.split('@')[0] || 'Usuario';
+});
+
+const userEmail = computed(() => {
+  return currentUser.value?.email || '';
+});
+
+const userInitial = computed(() => {
+  return userName.value.charAt(0).toUpperCase();
+});
 
 const goToProfile = () => {
   router.push('/profile');
@@ -53,11 +66,11 @@ const goToProfile = () => {
         <div class="bg-gradient-to-r from-[#5E3B71]/20 to-[#2A8AD4]/20 p-4 rounded-xl border border-[#3A3E4D]/20">
           <div class="flex items-center">
             <div class="w-12 h-12 rounded-full bg-gradient-to-r from-[#5E3B71] to-[#2A8AD4] flex items-center justify-center">
-              <span class="text-lg font-bold text-white">{{ currentUser?.displayName?.charAt(0) || 'U' }}</span>
+              <span class="text-lg font-bold text-white">{{ userInitial }}</span>
             </div>
             <div class="ml-4">
-              <h3 class="font-medium text-[#E2E8F0]">{{ currentUser?.displayName || 'Usuario' }}</h3>
-              <p class="text-xs text-[#A8BBCF]">Personaliza tu perfil y preferencias</p>
+              <h3 class="font-medium text-[#E2E8F0]">{{ userName }}</h3>
+              <p class="text-xs text-[#A8BBCF]">{{ userEmail }}</p>
             </div>
           </div>
           <button @click="goToProfile" class="w-full mt-4 flex items-center justify-center py-2 px-4 border border-[#3A3E4D]/50 rounded-lg text-[#E2E8F0] bg-[#141822] hover:bg-[#1A1F2E] transition-all">
@@ -70,5 +83,4 @@ const goToProfile = () => {
 </template>
 
 <style scoped>
-
 </style>

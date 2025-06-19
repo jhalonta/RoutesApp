@@ -9,10 +9,8 @@ import lightfmModelData from '@/assets/json/lightfm-model.json';
 
 export function usePlaces() {
     const recommendedPlaces = ref([]);
-    const categoryPlaces = ref([]);
     const loading = ref(false);
     const error = ref(null);
-    const availableCategories = ref([]);
 
     // LightFM instance
     let lightfmService = null;
@@ -103,28 +101,6 @@ export function usePlaces() {
         }
     };
 
-    const fetchPlacesByCategory = async (category) => {
-        try {
-            loading.value = true;
-            error.value = null;
-
-            logDebug(`Buscando lugares para categoría: ${category}`);
-            const data = await placesService.getPlacesByCategory(category);
-
-            categoryPlaces.value = data || [];
-            logInfo(`Cargados ${categoryPlaces.value.length} lugares para categoría ${category}`);
-
-            return categoryPlaces.value;
-        } catch (err) {
-            logError(`Error al buscar lugares para ${category}: ${err.message}`);
-            error.value = `Error al cargar lugares para ${category}`;
-            categoryPlaces.value = [];
-            return [];
-        } finally {
-            loading.value = false;
-        }
-    };
-
     const fetchPlaceDetails = async (placeId) => {
         try {
             loading.value = true;
@@ -148,13 +124,45 @@ export function usePlaces() {
         }
     };
 
-    const loadAvailableCategories = () => {
+    const searchPlaces = async (query) => {
         try {
-            availableCategories.value = placesService.getAllCategories();
-            logInfo(`Categorías disponibles: ${availableCategories.value.join(', ')}`);
+            loading.value = true;
+            error.value = null;
+
+            logDebug(`Buscando lugares: ${query}`);
+
+            // Buscar en todos los lugares disponibles
+            const allPlaces = await placesService.searchPlaces(query);
+
+            // Si hay preferencias de LightFM, ordenar por ranking
+            const lightfmTopIds = await getLightfmRecommendations();
+
+            const results = (allPlaces || []).map(place => {
+                const rankingPosition = lightfmTopIds.indexOf(place.id) + 1;
+                return {
+                    ...place,
+                    lightfmRanking: rankingPosition > 0 ? rankingPosition : 999
+                };
+            });
+
+            // Ordenar por relevancia de LightFM si existe
+            if (lightfmTopIds.length > 0) {
+                results.sort((a, b) => {
+                    if (a.lightfmRanking !== b.lightfmRanking) {
+                        return a.lightfmRanking - b.lightfmRanking;
+                    }
+                    return 0;
+                });
+            }
+
+            logInfo(`Encontrados ${results.length} lugares`);
+            return results;
         } catch (err) {
-            logError(`Error al cargar categorías: ${err.message}`);
-            availableCategories.value = ['cultural', 'naturaleza', 'aventura'];
+            logError(`Error en búsqueda: ${err.message}`);
+            error.value = 'Error al buscar lugares';
+            return [];
+        } finally {
+            loading.value = false;
         }
     };
 
@@ -165,8 +173,6 @@ export function usePlaces() {
     };
 
     onMounted(async () => {
-        loadAvailableCategories();
-
         // Inicializar LightFM
         await initLightFM();
 
@@ -187,13 +193,11 @@ export function usePlaces() {
 
     return {
         recommendedPlaces,
-        categoryPlaces,
         loading,
         error,
-        availableCategories,
         fetchRecommendedPlaces,
-        fetchPlacesByCategory,
         fetchPlaceDetails,
-        refreshRecommendations
+        refreshRecommendations,
+        searchPlaces
     };
 }

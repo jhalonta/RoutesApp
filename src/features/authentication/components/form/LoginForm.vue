@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { useAuth } from '@/features/authentication/hooks/use-auth';
+import { useAuth } from '@/hooks/use-auth.js';
 import { logInfo, logError } from '@/utils/logger';
 import Input from '../ui/Input.vue';
 import Button from '../ui/Button.vue';

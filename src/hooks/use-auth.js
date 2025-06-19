@@ -1,6 +1,6 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import * as authService from '../services/auth-service';
+import * as authService from '@/features/authentication/services/auth-service';
 
 export function useAuth() {
     const router = useRouter();
@@ -65,11 +65,49 @@ export function useAuth() {
         }
     };
 
+    const getStoredAuthData = async () => {
+        try {
+            return await authService.getStoredAuthData();
+        } catch (error) {
+            errorMessage.value = 'Error al obtener datos de autenticación';
+            return null;
+        }
+    };
+
+    const getStoredUserData = async () => {
+        try {
+            return await authService.getStoredUserData();
+        } catch (error) {
+            errorMessage.value = 'Error al obtener datos del usuario';
+            return null;
+        }
+    };
+
+    const refreshToken = async () => {
+        loading.value = true;
+        errorMessage.value = '';
+
+        try {
+            const result = await authService.refreshToken();
+
+            if (!result.success) {
+                errorMessage.value = result.error || 'Error al renovar el token';
+            }
+
+            return result;
+        } finally {
+            loading.value = false;
+        }
+    };
+
     return {
         loading,
         errorMessage,
         login,
         register,
-        logout
+        logout,
+        getStoredAuthData,
+        getStoredUserData,
+        refreshToken
     };
 }
