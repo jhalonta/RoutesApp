@@ -61,7 +61,6 @@ export const logout = async () => {
     try {
         await signOut(auth);
         await authStorage.clearAuthData();
-        await authStorage.clearUserData();
         logInfo('Usuario ha cerrado sesión correctamente');
         return { success: true };
     } catch (error) {
