@@ -4,6 +4,8 @@ import WelcomeView from "@/views/WelcomeView.vue"
 import LoginView from "@/views/LoginView.vue"
 import RegisterView from "@/views/RegisterView.vue"
 import PlaceDetailsView from "@/views/PlaceDetailsView.vue"
+import VisitHistoryView from '@/views/VisitHistoryView.vue'
+import FavoritesView from '@/views/FavoritesView.vue'
 import { auth } from '@/services/firebase-config'
 import { logInfo } from '@/utils/logger'
 import authStorage from '@/storage/auth-storage'
@@ -47,6 +49,18 @@ const routes = [
     meta: {
       requiresAuth: true
     }
+  },
+  {
+    path: '/history',
+    name: 'history',
+    component: VisitHistoryView,
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/favorites',
+    name: 'favorites',
+    component: FavoritesView,
+    meta: { requiresAuth: true }
   }
 ];
 

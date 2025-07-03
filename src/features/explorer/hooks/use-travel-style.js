@@ -1,172 +1,139 @@
 import { ref, computed, onMounted } from 'vue';
 import { usePreferencesStore } from '@/features/explorer/stores/preferences-store';
-import { logInfo } from '@/utils/logger';
+import { logInfo, logDebug } from '@/utils/logger';
 
-// Configuración centralizada de estilos
 const TRAVEL_STYLES = {
     adventure: {
         id: 'adventure',
         name: 'Aventurero',
         icon: '🏔️',
         color: '#FF6B6B',
+        gradient: 'from-orange-500 to-red-600',
         priority: 1,
-        keywords: ['aventura', 'exploración', 'adrenalina']
+        keywords: ['aventura', 'exploración', 'adrenalina', 'naturaleza'],
+        relatedCategories: ['aventura', 'naturaleza', 'trekking']
     },
     cultural: {
         id: 'cultural',
         name: 'Cultural',
         icon: '🏛️',
         color: '#4ECDC4',
+        gradient: 'from-purple-500 to-indigo-600',
         priority: 2,
-        keywords: ['museos', 'historia', 'arte']
-    },
-    gastronomy: {
-        id: 'gastronomy',
-        name: 'Gastronómico',
-        icon: '🍽️',
-        color: '#FFE66D',
-        priority: 3,
-        keywords: ['comida', 'restaurantes', 'sabores']
-    },
-    nature: {
-        id: 'nature',
-        name: 'Natural',
-        icon: '🌿',
-        color: '#95E1D3',
-        priority: 4,
-        keywords: ['naturaleza', 'paisajes', 'aire libre'],
-        aliases: ['naturaleza'] // Para manejar duplicados
+        keywords: ['museos', 'historia', 'arte', 'patrimonio'],
+        relatedCategories: ['cultural', 'historia']
     },
     relax: {
         id: 'relax',
-        name: 'Relax',
+        name: 'Relajado',
         icon: '🧘',
         color: '#A8E6CF',
-        priority: 5,
-        keywords: ['descanso', 'spa', 'tranquilidad']
-    },
-    family: {
-        id: 'family',
-        name: 'Familiar',
-        icon: '👨‍👩‍👧‍👦',
-        color: '#FFD3E1',
-        priority: 6,
-        keywords: ['familia', 'niños', 'todos'],
-        aliases: ['familiar']
-    },
-    nightlife: {
-        id: 'nightlife',
-        name: 'Nocturno',
-        icon: '🌃',
-        color: '#C7CEEA',
-        priority: 7,
-        keywords: ['noche', 'bares', 'fiesta']
+        gradient: 'from-cyan-500 to-blue-600',
+        priority: 3,
+        keywords: ['descanso', 'spa', 'tranquilidad', 'familia'],
+        relatedCategories: ['relax', 'familiar']
     }
 };
 
-// Estrategias de combinación de estilos
+const CATEGORY_MAPPING = {
+    'aventura': 'adventure',
+    'naturaleza': 'adventure',
+    'trekking': 'adventure',
+    'cultural': 'cultural',
+    'historia': 'cultural',
+    'relax': 'relax',
+    'familiar': 'relax'
+};
+
 const COMBINATION_STRATEGIES = [
     {
         id: 'explorer',
-        name: 'Explorador Intrépido',
-        description: 'Aventura y naturaleza en estado puro',
-        matches: ['adventure', 'nature'],
+        name: 'Explorador Completo',
+        description: 'Aventura y cultura en perfecta armonía',
+        matches: ['adventure', 'cultural'],
         minMatch: 2,
         icon: '🗺️',
         priority: 1
     },
     {
-        id: 'culture_foodie',
-        name: 'Cultura & Sabor',
-        description: 'Historia y gastronomía local',
-        matches: ['cultural', 'gastronomy'],
-        minMatch: 2,
-        icon: '🎭',
-        priority: 2
-    },
-    {
         id: 'wellness_seeker',
         name: 'Buscador de Bienestar',
-        description: 'Relax y tiempo en familia',
-        matches: ['relax', 'family'],
+        description: 'Relax con toques de aventura',
+        matches: ['relax', 'adventure'],
         minMatch: 2,
         icon: '💆',
-        priority: 3
-    },
-    {
-        id: 'adventurous_culturist',
-        name: 'Aventurero Cultural',
-        description: 'Mezcla perfecta de acción y cultura',
-        matches: ['adventure', 'cultural', 'nature'],
-        minMatch: 2,
-        icon: '🏺',
-        priority: 4
+        priority: 2
     },
     {
         id: 'complete_traveler',
         name: 'Viajero 360°',
         description: 'Experiencias completas sin límites',
-        matches: ['adventure', 'cultural', 'gastronomy', 'relax'],
+        matches: ['adventure', 'cultural', 'relax'],
         minMatch: 3,
         icon: '🌍',
-        priority: 5
-    },
-    {
-        id: 'ultimate_explorer',
-        name: 'Explorador Definitivo',
-        description: 'Todo tipo de experiencias',
-        matches: Object.keys(TRAVEL_STYLES),
-        minMatch: 5,
-        icon: '🚀',
-        priority: 6
+        priority: 3
     }
 ];
 
-// Clase para manejar la lógica de estilos
 class TravelStyleManager {
     constructor(preferences = []) {
-        this.preferences = this.normalizePreferences(preferences);
+        this.rawPreferences = preferences;
+        this.mappedStyles = this.mapCategoriesToStyles();
+        this.dominantStyle = this.calculateDominantStyle();
     }
 
-    // Normaliza las preferencias (maneja aliases)
-    normalizePreferences(preferences) {
-        return preferences.map(pref => {
-            // Buscar si es un alias
-            for (const [key, style] of Object.entries(TRAVEL_STYLES)) {
-                if (style.aliases?.includes(pref) || key === pref) {
-                    return key;
-                }
+    mapCategoriesToStyles() {
+        const styleCount = {};
+
+        this.rawPreferences.forEach(category => {
+            const mappedStyle = CATEGORY_MAPPING[category];
+            if (mappedStyle) {
+                styleCount[mappedStyle] = (styleCount[mappedStyle] || 0) + 1;
             }
-            return pref;
-        }).filter(pref => TRAVEL_STYLES[pref]); // Solo válidos
+        });
+
+        return styleCount;
     }
 
-    // Obtiene el mejor estilo combinado
-    getBestCombination() {
-        if (!this.preferences.length) return null;
+    calculateDominantStyle() {
+        const styles = Object.entries(this.mappedStyles);
+        if (styles.length === 0) return null;
 
-        // Una sola preferencia
-        if (this.preferences.length === 1) {
+        return styles.reduce((prev, current) =>
+            current[1] > prev[1] ? current : prev
+        )[0];
+    }
+
+    getActiveStyles() {
+        return Object.keys(this.mappedStyles);
+    }
+
+    getBestCombination() {
+        const activeStyles = this.getActiveStyles();
+
+        if (activeStyles.length === 0) return null;
+
+        if (activeStyles.length === 1) {
             return {
                 type: 'single',
-                style: TRAVEL_STYLES[this.preferences[0]]
+                style: TRAVEL_STYLES[activeStyles[0]]
             };
         }
 
-        // Buscar la mejor estrategia de combinación
         let bestStrategy = null;
         let bestScore = 0;
 
         for (const strategy of COMBINATION_STRATEGIES) {
-            const matchCount = this.preferences.filter(
-                pref => strategy.matches.includes(pref)
+            const matchCount = activeStyles.filter(
+                style => strategy.matches.includes(style)
             ).length;
 
-            const score = matchCount / strategy.matches.length; // Porcentaje de coincidencia
-
-            if (matchCount >= strategy.minMatch && score > bestScore) {
-                bestStrategy = strategy;
-                bestScore = score;
+            if (matchCount >= strategy.minMatch) {
+                const score = matchCount / strategy.matches.length;
+                if (score > bestScore) {
+                    bestStrategy = strategy;
+                    bestScore = score;
+                }
             }
         }
 
@@ -178,19 +145,15 @@ class TravelStyleManager {
             };
         }
 
-        // Si no hay estrategia, usar el estilo principal
-        const primaryStyle = this.preferences
-            .map(pref => TRAVEL_STYLES[pref])
-            .sort((a, b) => a.priority - b.priority)[0];
+        const primaryStyle = TRAVEL_STYLES[this.dominantStyle];
 
         return {
             type: 'mixed',
             primaryStyle,
-            totalStyles: this.preferences.length
+            totalStyles: activeStyles.length
         };
     }
 
-    // Genera descripción detallada
     getDetailedDescription() {
         const combination = this.getBestCombination();
 
@@ -204,23 +167,42 @@ class TravelStyleManager {
                 return combination.strategy.description;
 
             case 'mixed':
-                const styles = this.preferences.map(p => TRAVEL_STYLES[p].name);
+                const styles = this.getActiveStyles().map(s => TRAVEL_STYLES[s].name);
                 return `Combinación única: ${styles.join(' + ')}`;
 
             default:
                 return 'Estilo personalizado';
         }
     }
+
+    getCategoryBreakdown() {
+        const breakdown = {};
+
+        Object.entries(TRAVEL_STYLES).forEach(([styleId, style]) => {
+            const relatedCount = this.rawPreferences.filter(
+                pref => style.relatedCategories.includes(pref)
+            ).length;
+
+            if (relatedCount > 0) {
+                breakdown[styleId] = {
+                    name: style.name,
+                    count: relatedCount,
+                    total: style.relatedCategories.length,
+                    percentage: Math.round((relatedCount / style.relatedCategories.length) * 100)
+                };
+            }
+        });
+
+        return breakdown;
+    }
 }
 
-// Composable principal
 export function useTravelStyle() {
     const store = usePreferencesStore();
     const showModal = ref(false);
     const isReady = ref(false);
     const styleManager = ref(null);
 
-    // Título principal
     const styleTitle = computed(() => {
         if (!styleManager.value) return 'Sin preferencias';
 
@@ -239,7 +221,6 @@ export function useTravelStyle() {
         }
     });
 
-    // Icono del estilo
     const styleIcon = computed(() => {
         if (!styleManager.value) return '❓';
 
@@ -258,25 +239,22 @@ export function useTravelStyle() {
         }
     });
 
-    // Descripción detallada
     const styleDescription = computed(() => {
         return styleManager.value?.getDetailedDescription() || 'Configura tus preferencias';
     });
 
-    // Badge de conteo
     const styleBadge = computed(() => {
-        const count = store.preferences?.categories?.length || 0;
-        if (count <= 1) return null;
+        const activeStyles = styleManager.value?.getActiveStyles() || [];
+        if (activeStyles.length <= 1) return null;
 
         const combination = styleManager.value?.getBestCombination();
         if (combination?.type === 'combination') {
             return `${combination.matchPercentage}% match`;
         }
 
-        return `${count} estilos`;
+        return `${activeStyles.length} estilos`;
     });
 
-    // Color del estilo
     const styleColor = computed(() => {
         if (!styleManager.value) return '#ccc';
 
@@ -287,12 +265,9 @@ export function useTravelStyle() {
             case 'single':
                 return combination.style.color;
             case 'combination':
-                // Mezclar colores de los estilos coincidentes
-                const colors = store.preferences.categories
-                    .filter(cat => combination.strategy.matches.includes(cat))
-                    .map(cat => TRAVEL_STYLES[cat]?.color)
-                    .filter(Boolean);
-                return colors[0] || '#ccc'; // Por simplicidad, usar el primer color
+                const firstMatch = styleManager.value.getActiveStyles()
+                    .find(style => combination.strategy.matches.includes(style));
+                return TRAVEL_STYLES[firstMatch]?.color || '#ccc';
             case 'mixed':
                 return combination.primaryStyle.color;
             default:
@@ -300,79 +275,103 @@ export function useTravelStyle() {
         }
     });
 
-    // Estado de preferencias
+    const styleGradient = computed(() => {
+        if (!styleManager.value) return 'from-gray-500 to-gray-600';
+
+        const combination = styleManager.value.getBestCombination();
+        if (!combination) return 'from-gray-500 to-gray-600';
+
+        switch (combination.type) {
+            case 'single':
+                return combination.style.gradient;
+            case 'combination':
+                const firstMatch = styleManager.value.getActiveStyles()
+                    .find(style => combination.strategy.matches.includes(style));
+                return TRAVEL_STYLES[firstMatch]?.gradient || 'from-gray-500 to-gray-600';
+            case 'mixed':
+                return combination.primaryStyle.gradient;
+            default:
+                return 'from-gray-500 to-gray-600';
+        }
+    });
+
     const hasPreferences = computed(() => {
         return (store.preferences?.categories || []).length > 0;
     });
 
-    // Inicialización
+    const categoryBreakdown = computed(() => {
+        return styleManager.value?.getCategoryBreakdown() || {};
+    });
+
     const init = async () => {
         try {
             await store.initializePreferences();
 
-            // Crear el manager con las preferencias actuales
             const categories = store.preferences?.categories || [];
             styleManager.value = new TravelStyleManager(categories);
 
             isReady.value = true;
 
-            // Auto-mostrar modal si no hay preferencias
             if (!hasPreferences.value) {
                 setTimeout(() => showModal.value = true, 2000);
             }
+
+            logDebug('TravelStyle inicializado con categorías: ' + categories.join(', '));
         } catch (error) {
-            console.error('Error inicializando preferencias:', error);
+            logInfo('Error inicializando preferencias: ' + error.message);
             isReady.value = true;
         }
     };
 
-    // Guardar preferencias
     const save = async (preferences) => {
         logInfo('Guardando preferencias de estilo de viaje');
         try {
             await store.savePreferences(preferences);
 
-            // Actualizar el manager
             styleManager.value = new TravelStyleManager(preferences.categories || []);
 
             showModal.value = false;
+            logDebug('Nuevas categorías guardadas: ' + preferences.categories.join(', '));
             return true;
         } catch (error) {
-            console.error('Error guardando preferencias:', error);
+            logInfo('Error guardando preferencias: ' + error.message);
             return false;
         }
     };
 
-    // Obtener todos los estilos disponibles
+    const refreshStyle = () => {
+        const categories = store.preferences?.categories || [];
+        styleManager.value = new TravelStyleManager(categories);
+        logDebug('Estilo de viaje actualizado');
+    };
+
     const getAvailableStyles = () => {
         return Object.values(TRAVEL_STYLES).map(style => ({
             ...style,
-            selected: store.preferences?.categories?.includes(style.id) || false
+            selected: store.preferences?.categories?.some(
+                cat => style.relatedCategories.includes(cat)
+            ) || false
         }));
     };
 
     onMounted(init);
 
     return {
-        // Estado
         showModal,
         isReady,
-
-        // Computed
         styleTitle,
         styleIcon,
         styleDescription,
         styleBadge,
         styleColor,
+        styleGradient,
         hasPreferences,
-
-        // Métodos
+        categoryBreakdown,
         openModal: () => showModal.value = true,
         closeModal: () => showModal.value = false,
         save,
+        refreshStyle,
         getAvailableStyles,
-
-        // Exportar constantes para uso en componentes
         TRAVEL_STYLES,
         COMBINATION_STRATEGIES
     };

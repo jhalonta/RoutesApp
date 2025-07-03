@@ -1,20 +1,27 @@
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, watch } from 'vue';
 import Header from '@/features/explorer/components/composite/home/Header.vue';
 import Sidebar from '@/features/explorer/components/composite/home/Sidebar.vue';
 import RecentDestinations from '@/features/explorer/components/composite/home/RecentDestinations.vue';
 import RecommendedPlaces from '@/features/explorer/components/composite/home/RecommendedPlaces.vue';
-import CategoryFilter from '@/features/explorer/components/composite/home/CategoryFilter.vue';
-import MobileTransport from '@/features/explorer/components/composite/home/MobileTransport.vue';
 import MobileNavigation from '@/features/explorer/components/composite/home/MobileNavigation.vue';
 import SearchInput from '@/features/explorer/components/ui/SearchInput.vue';
+import TravelStyleCard from '@/features/explorer/components/ui/TravelStyleCard.vue';
+import PreferencesModal from '@/features/explorer/components/composite/home/PreferencesModal.vue';
 import { useCategories } from '@/features/explorer/hooks/use-categories';
 import { useSearchStore } from '@/features/explorer/stores/search-store';
+import { useTravelStyle } from '@/features/explorer/hooks/use-travel-style';
 import { logInfo } from '@/utils/logger';
 
-const { activeCategory, setActiveCategory, categories } = useCategories();
+const { categories } = useCategories();
 const searchStore = useSearchStore();
 const sidebarOpen = ref(true);
+
+const travelStyle = useTravelStyle();
+
+watch(() => travelStyle.showModal.value, (show) => {
+  document.body.style.overflow = show ? 'hidden' : '';
+});
 
 onMounted(() => {
   logInfo("Vista Home cargada");
@@ -31,7 +38,7 @@ const toggleSidebar = () => {
     <Header />
 
     <!-- Mobile Search -->
-    <div class="md:hidden px-4 pt-4 pb-2">
+    <div class="md:hidden px-4 pt-4 pb-6">
       <SearchInput
           v-model="searchStore.searchQuery"
           @search="searchStore.handleSearch"
@@ -40,12 +47,28 @@ const toggleSidebar = () => {
       />
     </div>
 
-    <!-- Mobile Transport Section -->
-    <MobileTransport />
+    <!-- TravelStyleCard Mobile -->
+    <div class="lg:hidden px-4 pb-4">
+      <h2 class="font-medium text-[#C7B8E0] mb-1">Elige tu estilo de recorrido</h2>
+      <p class="text-sm text-[#A8BBCF] mb-3">Personaliza tu experiencia turística</p>
 
-    <div class="flex-1 flex">
+      <TravelStyleCard
+          :title="travelStyle.styleTitle"
+          :description="travelStyle.styleDescription"
+          :has-preferences="travelStyle.hasPreferences"
+          :icon="travelStyle.styleIcon"
+          :color="travelStyle.styleColor"
+          @click="travelStyle.openModal"
+      />
+    </div>
+
+    <div class="flex-1 flex pb-16 md:pb-0">
       <!-- Sidebar -->
-      <Sidebar :is-open="sidebarOpen" @toggle-sidebar="toggleSidebar" />
+      <Sidebar
+          :is-open="sidebarOpen"
+          :travel-style="travelStyle"
+          @toggle-sidebar="toggleSidebar"
+      />
 
       <!-- Main Content -->
       <div class="flex-1 overflow-y-auto p-6">
@@ -66,7 +89,14 @@ const toggleSidebar = () => {
     </div>
 
     <!-- Bottom Navigation (Mobile) -->
-    <MobileNavigation />
+    <MobileNavigation class="fixed bottom-0 left-0 right-0 z-50 md:hidden" />
+
+    <!-- Preferences Modal -->
+    <PreferencesModal
+        v-model="travelStyle.showModal.value"
+        :sidebar-width="sidebarOpen ? 'w-72' : 'w-40'"
+        @save-preferences="travelStyle.save"
+    />
   </div>
 </template>
 

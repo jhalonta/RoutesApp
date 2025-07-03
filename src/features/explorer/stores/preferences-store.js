@@ -139,13 +139,6 @@ export const usePreferencesStore = defineStore('preferences', {
             }
         },
 
-        unsubscribeFromUpdates() {
-            if (this.listenerId) {
-                preferencesService.unsubscribeFromPreferences(this.listenerId);
-                this.listenerId = null;
-            }
-        },
-
         resetPreferences() {
             this.preferences = {
                 categories: [],
@@ -157,21 +150,5 @@ export const usePreferencesStore = defineStore('preferences', {
             };
             this.error = null;
         },
-
-        async clearUserData() {
-            await preferencesService.clearUserData();
-            this.resetPreferences();
-            this.lastSync = null;
-        },
-
-        $reset() {
-            this.unsubscribeFromUpdates();
-            this.resetPreferences();
-            this.isLoading = false;
-            this.isSaving = false;
-            this.error = null;
-            this.lastSync = null;
-            this.listenerId = null;
-        }
     }
 });

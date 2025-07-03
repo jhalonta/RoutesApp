@@ -50,3 +50,6 @@ defineEmits(['click']);
     </button>
   </div>
 </template>
+
+<style scoped>
+</style>

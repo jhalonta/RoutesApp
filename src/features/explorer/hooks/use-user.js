@@ -1,6 +1,7 @@
 import { ref, computed, onMounted } from 'vue';
 import { useAuth } from '@/hooks/use-auth';
 import { logInfo, logError } from '@/utils/logger';
+import authStorage from '@/storage/auth-storage';
 
 export function useUser() {
     const { logout: authLogout, loading: authLoading, getStoredUserData } = useAuth();
@@ -35,7 +36,6 @@ export function useUser() {
 
     const updateUserData = async (updates) => {
         try {
-            const authStorage = (await import('@/storage/auth-storage')).default;
             const updatedData = await authStorage.updateUserData(updates);
             if (updatedData) {
                 userData.value = updatedData;

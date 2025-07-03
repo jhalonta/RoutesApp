@@ -3,6 +3,7 @@ import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import SearchInput from '@/features/explorer/components/ui/SearchInput.vue';
 import ProfileButton from '@/features/explorer/components/ui/ProfileButton.vue';
+import ProfileDialog from './ProfileDialog.vue';
 import { useUser } from '@/features/explorer/hooks/use-user.js';
 import { useSearchStore } from '@/features/explorer/stores/search-store';
 import { useClickOutside } from '@/features/explorer/hooks/use-click-outside';
@@ -12,6 +13,7 @@ const searchStore = useSearchStore();
 const router = useRouter();
 
 const showDropdown = ref(false);
+const showProfileDialog = ref(false);
 const dropdownRef = ref(null);
 
 const toggleDropdown = () => {
@@ -20,7 +22,7 @@ const toggleDropdown = () => {
 
 const goToProfile = () => {
   showDropdown.value = false;
-  router.push('/profile');
+  showProfileDialog.value = true;
 };
 
 const handleLogout = async () => {
@@ -70,6 +72,9 @@ useClickOutside(dropdownRef, () => {
       </div>
     </div>
   </header>
+
+  <!-- Profile Dialog -->
+  <ProfileDialog v-model="showProfileDialog" />
 </template>
 
 <style scoped>
