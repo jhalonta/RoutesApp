@@ -1,5 +1,7 @@
 <script setup>
-defineProps({
+import { computed } from 'vue';
+
+const props = defineProps({
   user: {
     type: Object,
     default: () => ({})
@@ -15,6 +17,15 @@ defineProps({
 });
 
 defineEmits(['toggle', 'profile', 'logout']);
+
+const displayName = computed(() => {
+  if (!props.user) return 'Usuario';
+  return props.user.displayName || props.user.name || props.user.email?.split('@')[0] || 'Usuario';
+});
+
+const userInitial = computed(() => {
+  return displayName.value.charAt(0).toUpperCase();
+});
 </script>
 
 <template>
@@ -23,11 +34,11 @@ defineEmits(['toggle', 'profile', 'logout']);
         @click="$emit('toggle')"
         class="flex items-center space-x-2 px-4 py-2 bg-[#141822] hover:bg-[#1A1F2E] rounded-lg border border-[#3A3E4D]/50 transition-all"
     >
-      <div class="w-8 h-8 rounded-full bg-gradient-to-r from-[#5E3B71] to-[#2A8AD4] flex items-center justify-center">
-        <span class="text-sm font-bold text-white">{{ user?.displayName?.charAt(0) || user?.email?.charAt(0) || 'U' }}</span>
+      <div class="w-8 h-8 rounded-full bg-gradient-to-r from-[#5E3B71] to-[#2A8AD4] flex items-center justify-center flex-shrink-0">
+        <span class="text-sm font-bold text-white">{{ userInitial }}</span>
       </div>
-      <span class="text-sm text-[#A8BBCF]">{{ user?.displayName || user?.email?.split('@')[0] || 'Usuario' }}</span>
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#A8BBCF] transition-transform" :class="{ 'rotate-180': showDropdown }" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <span class="text-sm text-[#A8BBCF] whitespace-nowrap">{{ displayName }}</span>
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#A8BBCF] transition-transform flex-shrink-0" :class="{ 'rotate-180': showDropdown }" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
       </svg>
     </button>
