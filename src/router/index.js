@@ -9,6 +9,9 @@ import FavoritesView from '@/views/FavoritesView.vue'
 import { auth } from '@/services/firebase-config'
 import { logInfo } from '@/utils/logger'
 import authStorage from '@/storage/auth-storage'
+import AddPlaceView from '@/views/AddPlaceView.vue'
+import AdminPlacesView from "@/views/AdminPlacesView.vue";
+import { getStoredUserData } from '@/features/authentication/services/auth-service';
 
 const ENABLE_TRAINING = true;
 
@@ -39,7 +42,8 @@ const routes = [
     name: 'Home',
     component: HomeView,
     meta: {
-      requiresAuth: true
+      requiresAuth: true,
+      requiresUser: true
     }
   },
   {
@@ -47,20 +51,45 @@ const routes = [
     name: 'PlaceDetails',
     component: PlaceDetailsView,
     meta: {
-      requiresAuth: true
+      requiresAuth: true,
+      requiresUser: true
     }
   },
   {
     path: '/history',
     name: 'history',
     component: VisitHistoryView,
-    meta: { requiresAuth: true }
+    meta: {
+      requiresAuth: true,
+      requiresUser: true
+    }
   },
   {
     path: '/favorites',
     name: 'favorites',
     component: FavoritesView,
-    meta: { requiresAuth: true }
+    meta: {
+      requiresAuth: true,
+      requiresUser: true
+    }
+  },
+  {
+    path: '/admin/places',
+    name: 'AdminPlaces',
+    component: AdminPlacesView,
+    meta: {
+      requiresAuth: true,
+      requiresAdmin: true
+    }
+  },
+  {
+    path: '/admin/add-place',
+    name: 'AdminAddPlace',
+    component: () => import('@/views/AddPlaceView.vue'),
+    meta: {
+      requiresAuth: true,
+      requiresAdmin: true
+    }
   }
 ];
 
@@ -80,6 +109,8 @@ const router = createRouter({
 router.beforeEach(async (to, from, next) => {
   const requiresAuth = to.matched.some(record => record.meta.requiresAuth)
   const requiresGuest = to.matched.some(record => record.meta.requiresGuest)
+  const requiresAdmin = to.matched.some(record => record.meta.requiresAdmin)
+  const requiresUser = to.matched.some(record => record.meta.requiresUser)
 
   await new Promise((resolve) => {
     const unsubscribe = auth.onAuthStateChanged(() => {
@@ -90,10 +121,11 @@ router.beforeEach(async (to, from, next) => {
 
   const currentUser = auth.currentUser
   const cachedAuth = await authStorage.getAuthData()
+  const userData = await getStoredUserData()
 
   const isAuthenticated = currentUser && cachedAuth
+  const isAdmin = userData?.isAdmin || false
 
-  // Si Firebase tiene sesión pero no hay token local, cerrar sesión
   if (currentUser && !cachedAuth) {
     logInfo('Token local expirado, cerrando sesión')
     await auth.signOut()
@@ -105,7 +137,18 @@ router.beforeEach(async (to, from, next) => {
     next('/login')
   } else if (requiresGuest && isAuthenticated) {
     logInfo('Usuario autenticado intentando acceder a ruta de invitados')
+
+    if (isAdmin) {
+      next('/admin/places')
+    } else {
+      next('/home')
+    }
+  } else if (requiresAdmin && !isAdmin) {
+    logInfo('Acceso denegado: se requiere rol de administrador')
     next('/home')
+  } else if (requiresUser && isAdmin) {
+    logInfo('Administrador intentando acceder a ruta de usuario')
+    next('/admin/places')
   } else {
     next()
   }

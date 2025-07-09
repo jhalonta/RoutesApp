@@ -1,5 +1,6 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue';
 import { placesService } from '@/features/explorer/services/places-service';
+import { touristPlacesService } from '@/features/admin/services/tourist-places-service';
 import { usePreferencesStore } from '@/features/explorer/stores/preferences-store';
 import LightfmService from '@/features/explorer/services/lightfm-service';
 import { convertPreferencesToNumeric } from '@/features/explorer/utils/data-converter';
@@ -12,11 +13,9 @@ export function usePlaces() {
     const loading = ref(false);
     const error = ref(null);
 
-    // LightFM instance
     let lightfmService = null;
     let lightfmReady = false;
 
-    // Inicializar LightFM
     const initLightFM = async () => {
         try {
             lightfmService = new LightfmService();
@@ -38,7 +37,6 @@ export function usePlaces() {
         }
     };
 
-    // Obtener IDs recomendados por LightFM
     const getLightfmRecommendations = async () => {
         try {
             const preferencesStore = usePreferencesStore();
@@ -57,6 +55,34 @@ export function usePlaces() {
         }
     };
 
+    const combineJsonAndFirebasePlaces = async () => {
+        const jsonPlaces = await placesService.getRecommendedPlaces() || [];
+        const firebasePlaces = await touristPlacesService.getAll({ activo: true }) || [];
+
+        const combinedMap = new Map();
+
+        jsonPlaces.forEach(place => {
+            combinedMap.set(place.id, { ...place, source: 'json' });
+        });
+
+        firebasePlaces.forEach(place => {
+            if (!combinedMap.has(place.id)) {
+                const formattedPlace = {
+                    id: place.id,
+                    name: place.nombre,
+                    description: place.vista_previa?.descripcion_corta || '',
+                    imageUrl: place.imagenes?.principal || '',
+                    categories: place.vista_previa?.categorias || [],
+                    ...place,
+                    source: 'firebase'
+                };
+                combinedMap.set(place.id, formattedPlace);
+            }
+        });
+
+        return Array.from(combinedMap.values());
+    };
+
     const fetchRecommendedPlaces = async () => {
         if (recommendedPlaces.value.length > 0) return recommendedPlaces.value;
 
@@ -65,17 +91,15 @@ export function usePlaces() {
             error.value = null;
 
             logDebug('Obteniendo lugares recomendados...');
-            const data = await placesService.getRecommendedPlaces();
+            const combinedPlaces = await combineJsonAndFirebasePlaces();
 
-            // Obtener recomendaciones de LightFM
             const lightfmTopIds = await getLightfmRecommendations();
 
             if (lightfmTopIds.length > 0) {
                 logDebug(`IDs recomendados por LightFM: ${lightfmTopIds.join(', ')}`);
             }
 
-            // Agregar ranking basado en LightFM
-            recommendedPlaces.value = (data || []).map(place => {
+            recommendedPlaces.value = combinedPlaces.map(place => {
                 const rankingPosition = lightfmTopIds.indexOf(place.id) + 1;
                 return {
                     ...place,
@@ -83,7 +107,6 @@ export function usePlaces() {
                 };
             });
 
-            // Ordenar por ranking de LightFM si hay recomendaciones
             if (lightfmTopIds.length > 0) {
                 recommendedPlaces.value.sort((a, b) => a.lightfmRanking - b.lightfmRanking);
             }
@@ -107,7 +130,25 @@ export function usePlaces() {
             error.value = null;
 
             logDebug(`Obteniendo detalles del lugar: ${placeId}`);
-            const data = await placesService.getPlaceById(placeId);
+
+            let data = await placesService.getPlaceById(placeId);
+
+            if (!data) {
+                const firebasePlace = await touristPlacesService.getById(placeId);
+                if (firebasePlace) {
+                    data = {
+                        id: firebasePlace.id,
+                        name: firebasePlace.nombre,
+                        description: firebasePlace.vista_previa?.descripcion_corta || '',
+                        imageUrl: firebasePlace.imagenes?.principal || '',
+                        categories: firebasePlace.vista_previa?.categorias || [],
+                        ...firebasePlace,
+                        source: 'firebase'
+                    };
+                }
+            } else {
+                data.source = 'json';
+            }
 
             if (!data) {
                 throw new Error('Lugar no encontrado');
@@ -131,13 +172,33 @@ export function usePlaces() {
 
             logDebug(`Buscando lugares: ${query}`);
 
-            // Buscar en todos los lugares disponibles
-            const allPlaces = await placesService.searchPlaces(query);
+            const jsonResults = await placesService.searchPlaces(query) || [];
+            const firebaseResults = await touristPlacesService.search(query) || [];
 
-            // Si hay preferencias de LightFM, ordenar por ranking
+            const combinedMap = new Map();
+
+            jsonResults.forEach(place => {
+                combinedMap.set(place.id, { ...place, source: 'json' });
+            });
+
+            firebaseResults.forEach(place => {
+                if (!combinedMap.has(place.id)) {
+                    const formattedPlace = {
+                        id: place.id,
+                        name: place.nombre,
+                        description: place.vista_previa?.descripcion_corta || '',
+                        imageUrl: place.imagenes?.principal || '',
+                        categories: place.vista_previa?.categorias || [],
+                        ...place,
+                        source: 'firebase'
+                    };
+                    combinedMap.set(place.id, formattedPlace);
+                }
+            });
+
             const lightfmTopIds = await getLightfmRecommendations();
 
-            const results = (allPlaces || []).map(place => {
+            const results = Array.from(combinedMap.values()).map(place => {
                 const rankingPosition = lightfmTopIds.indexOf(place.id) + 1;
                 return {
                     ...place,
@@ -145,7 +206,6 @@ export function usePlaces() {
                 };
             });
 
-            // Ordenar por relevancia de LightFM si existe
             if (lightfmTopIds.length > 0) {
                 results.sort((a, b) => {
                     if (a.lightfmRanking !== b.lightfmRanking) {
@@ -166,23 +226,18 @@ export function usePlaces() {
         }
     };
 
-    // Función para refrescar recomendaciones
     const refreshRecommendations = async () => {
-        recommendedPlaces.value = []; // Limpiar para forzar recarga
+        recommendedPlaces.value = [];
         await fetchRecommendedPlaces();
     };
 
     onMounted(async () => {
-        // Inicializar LightFM
         await initLightFM();
-
-        // Cargar lugares
         fetchRecommendedPlaces().catch(err => {
             logError(`Error en la carga inicial de lugares: ${err.message}`);
         });
     });
 
-    // Cleanup
     onBeforeUnmount(() => {
         if (lightfmService) {
             lightfmService.cleanup();

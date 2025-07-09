@@ -2,6 +2,8 @@ import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import * as authService from '@/features/authentication/services/auth-service';
 
+const ADMIN_EMAIL = 'admin@gmail.com';
+
 export function useAuth() {
     const router = useRouter();
     const loading = ref(false);
@@ -20,7 +22,14 @@ export function useAuth() {
             const result = await authService.loginWithEmail(email, password);
 
             if (result.success) {
-                router.push('/home');
+                const isAdmin = email === ADMIN_EMAIL;
+
+                if (isAdmin) {
+                    router.push('/admin/places');
+                } else {
+                    router.push('/home');
+                }
+
                 return true;
             } else {
                 errorMessage.value = authService.getAuthErrorMessage(result.error);

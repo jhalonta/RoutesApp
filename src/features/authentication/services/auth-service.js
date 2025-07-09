@@ -8,22 +8,27 @@ import {
 import { logInfo, logError } from '@/utils/logger';
 import authStorage from '@/storage/auth-storage';
 
+const ADMIN_EMAIL = 'admin@gmail.com';
+
 export const loginWithEmail = async (email, password) => {
     try {
         const userCredential = await signInWithEmailAndPassword(auth, email, password);
         const token = await userCredential.user.getIdToken();
 
+        const isAdmin = email === ADMIN_EMAIL;
+
         const userData = {
             uid: userCredential.user.uid,
             email: userCredential.user.email,
-            name: userCredential.user.displayName || ''
+            name: userCredential.user.displayName || '',
+            isAdmin: isAdmin
         };
 
         await authStorage.saveAuthData(token, userCredential.user.uid);
         await authStorage.saveUserData(userData);
 
         logInfo('Usuario ha iniciado sesión correctamente');
-        return { success: true, user: userCredential.user };
+        return { success: true, user: userCredential.user, isAdmin };
     } catch (error) {
         logError('Error en inicio de sesión: ' + error.message);
         return { success: false, error };
@@ -40,17 +45,20 @@ export const registerWithEmail = async (nombre, email, password) => {
 
         const token = await userCredential.user.getIdToken();
 
+        const isAdmin = email === ADMIN_EMAIL;
+
         const userData = {
             uid: userCredential.user.uid,
             email: userCredential.user.email,
-            name: nombre
+            name: nombre,
+            isAdmin: isAdmin
         };
 
         await authStorage.saveAuthData(token, userCredential.user.uid);
         await authStorage.saveUserData(userData);
 
         logInfo('Usuario registrado correctamente');
-        return { success: true, user: userCredential.user };
+        return { success: true, user: userCredential.user, isAdmin };
     } catch (error) {
         logError('Error en registro: ' + error.message);
         return { success: false, error };

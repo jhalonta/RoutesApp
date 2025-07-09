@@ -18,7 +18,7 @@ const emit = defineEmits(['toggleSidebar']);
 
 const router = useRouter();
 
-watch(() => props.travelStyle.showModal, (show) => {
+watch(() => props.travelStyle.showModal.value, (show) => {
   document.body.style.overflow = show ? 'hidden' : '';
 });
 
@@ -77,11 +77,11 @@ const navigateToFavorites = () => {
         <p class="text-sm text-[#A8BBCF]">Personaliza tu experiencia turística</p>
 
         <TravelStyleCard
-            :title="travelStyle.styleTitle"
-            :description="travelStyle.styleDescription"
-            :has-preferences="travelStyle.hasPreferences"
-            :icon="travelStyle.styleIcon"
-            :color="travelStyle.styleColor"
+            :title="travelStyle.styleTitle.value"
+            :description="travelStyle.styleDescription.value"
+            :has-preferences="travelStyle.hasPreferences.value"
+            :icon="travelStyle.styleIcon.value"
+            :color="travelStyle.styleColor.value"
             @click="travelStyle.openModal"
             class="mt-2"
         />

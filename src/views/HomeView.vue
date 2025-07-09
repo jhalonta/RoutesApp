@@ -53,11 +53,11 @@ const toggleSidebar = () => {
       <p class="text-sm text-[#A8BBCF] mb-3">Personaliza tu experiencia turística</p>
 
       <TravelStyleCard
-          :title="travelStyle.styleTitle"
-          :description="travelStyle.styleDescription"
-          :has-preferences="travelStyle.hasPreferences"
-          :icon="travelStyle.styleIcon"
-          :color="travelStyle.styleColor"
+          :title="travelStyle.styleTitle.value"
+          :description="travelStyle.styleDescription.value"
+          :has-preferences="travelStyle.hasPreferences.value"
+          :icon="travelStyle.styleIcon.value"
+          :color="travelStyle.styleColor.value"
           @click="travelStyle.openModal"
       />
     </div>
@@ -89,7 +89,7 @@ const toggleSidebar = () => {
     </div>
 
     <!-- Bottom Navigation (Mobile) -->
-    <MobileNavigation class="fixed bottom-0 left-0 right-0 z-50 md:hidden" />
+    <MobileNavigation />
 
     <!-- Preferences Modal -->
     <PreferencesModal
