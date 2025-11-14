@@ -212,7 +212,7 @@
             "descripcion": "Sendero de acceso"
           }
         ],
-        "video_recomendado": "https://www.tiktok.com/@visit.tarapoto.agencia/video/7449430973042773253",
+        "video_recomendado": "https://youtu.be/0uQ6GyfboqY?si=kkwyqdz3hJKAApUj",
         "que_hacer": [
           "Bañarse en la piscina natural",
           "Fotografiar el paisaje",
@@ -272,8 +272,8 @@
       "informacion_completa": {
         "descripcion_detallada": "La Catarata Huacamaillo es un tesoro escondido perfecto para los amantes del trekking y la naturaleza. Ubicada en San Antonio de Cumbaza, esta aventura requiere una caminata de aproximadamente 2 horas por senderos selváticos, cruzando pequeños ríos y disfrutando de la rica biodiversidad amazónica. La recompensa es una hermosa catarata de 20 metros con una refrescante poza natural.",
         "ubicacion": {
-          "latitud": -6.5167,
-          "longitud": -76.3833,
+          "latitud": -6.40148,
+          "longitud": -76.39772,
           "direccion": "San Antonio de Cumbaza, San Martín",
           "como_llegar": "30 minutos desde Tarapoto hasta San Antonio de Cumbaza, luego iniciar caminata",
           "google_maps_link": "https://maps.google.com/?q=-6.5167,-76.3833"
@@ -341,7 +341,7 @@
       "nombre": "Catarata de Pucayaquillo",
       "vista_previa": {
         "descripcion_corta": "Catarata de 20 metros en plena selva, accesible por un corto trekking, ideal para nadar y disfrutar de la naturaleza.",
-        "imagen_principal": "https://www.perutraveltips.org/wp-content/uploads/2020/06/Catarata-Pucayaquillo-Tarapoto.jpg",
+        "imagen_principal": "https://tarapoto.tours/wp-content/uploads/2016/07/tour-pucayaquillo-pumarinri-1-768x512.jpg",
         "calificacion": 4.7,
         "total_reseñas": 1450,
         "tiempo_estimado": "4-5 horas",
@@ -359,7 +359,7 @@
         },
         "galeria_imagenes": [
           {
-            "url": "https://tse2.mm.bing.net/th?id=OIP.iIJ3LwK9mBFuEa9imIeAnwHaDe&r=0&pid=Api",
+            "url": "https://tarapoto.tours/wp-content/uploads/2016/07/pucayaquillo-3.jpg",
             "descripcion": "Piscina natural con visitantes disfrutando de la cascada"
           },
           {
@@ -375,7 +375,7 @@
             "descripcion": "Personas en la base de la catarata en excursión guiada"
           }
         ],
-        "video_recomendado": "https://youtu.be/8SMihEyXdN8?si=1sZRHIGLyrjILZp9",
+        "video_recomendado": "https://youtu.be/5h1NOYLI9Bo?si=BT310tV5PcE2rfOA",
         "que_hacer": [
           "Realizar caminata por el sendero selvático",
           "Observar flora y fauna amazónica",
@@ -424,7 +424,7 @@
       "nombre": "Chazuta: Ruta del Cacao y la Cerámica",
       "vista_previa": {
         "descripcion_corta": "Visita Chazuta y descubre el proceso artesanal del cacao fino de aroma y la tradicional cerámica chazutina.",
-        "imagen_principal": "https://chazutaperu.com/wp-content/uploads/2022/06/chazuta-cacao.jpg",
+        "imagen_principal": "https://aventuras.pe/public/img/galerias/ruta-familiar-61377ab76b.jpg",
         "calificacion": 4.8,
         "total_reseñas": 1120,
         "tiempo_estimado": "Medio día",
@@ -442,23 +442,23 @@
         },
         "galeria_imagenes": [
           {
-            "url": "https://www.ytuqueplanes.com/imagenes/fotos/novedades/interna-Cacao-Chazuta.jpg",
+            "url": "https://aventuras.pe/public/img/tours/la-ruta-del-cacao-en-chazuta-faf2492d97.jpg",
             "descripcion": "Productor mostrando mazorcas de cacao"
           },
           {
-            "url": "https://chazutaperu.com/wp-content/uploads/2022/06/elaboracion-chocolate.jpg",
+            "url": "https://www.kuritours.com/wp-content/uploads/2021/10/chazuta2.jpg",
             "descripcion": "Taller artesanal de elaboración de chocolate"
           },
           {
-            "url": "https://www.ytuqueplanes.com/imagenes/fotos/novedades/interna-Ceramica-Chazuta.jpg",
+            "url": "https://www.kuritours.com/wp-content/uploads/2021/10/chazuta5.jpg",
             "descripcion": "Mujer chazutina decorando cerámica tradicional"
           },
           {
-            "url": "https://www.turismoyarte.com.pe/images/galerias/chazuta/chazuta3.jpg",
+            "url": "https://www.ytuqueplanes.com/imagenes//fotos/novedades/meta-Pueblo-de-Chazuta.webp",
             "descripcion": "Cerámicas terminadas expuestas en taller local"
           }
         ],
-        "video_recomendado": "https://youtu.be/b1r8zI6ZjTo?si=7bvwISqSvBkR5zLd",
+        "video_recomendado": "https://youtu.be/ayC5AH9a2HU?si=Q58BDRUBzSbEo167",
         "que_hacer": [
           "Visitar chacras de cacao orgánico",
           "Participar en taller de chocolate artesanal",
@@ -508,41 +508,41 @@
       "nombre": "Bosque de las Nuwas (Awajún)",
       "vista_previa": {
         "descripcion_corta": "Reserva comunitaria Awajún donde mujeres guardianas transmiten saberes ancestrales y muestran la biodiversidad del bosque.",
-        "imagen_principal": "https://www.sernanp.gob.pe/documents/20182/1217014/bosque+de+las+nuwas.jpg",
+        "imagen_principal": "https://www.bosquedelasnuwas.com/wp-content/uploads/2021/05/infusiones-nuwa-un-recorrido-detras-de-la-produccion.jpg",
         "calificacion": 4.8,
-        "total_reseñas": 980,
+        "total_reseñas": 938,
         "tiempo_estimado": "Medio día",
-        "categorias": ["cultural", "ecoturismo", "vivencial"],
+        "categorias": ["Cultural", "ecoturismo", "Naturaleza"],
         "highlight": "¡Conoce la sabiduría de las Nuwas y su bosque sagrado!"
       },
       "informacion_completa": {
         "descripcion_detallada": "El Bosque de las Nuwas es una iniciativa de turismo vivencial gestionada por mujeres Awajún que buscan preservar su cultura y los recursos de su bosque. La visita incluye un recorrido interpretativo donde se explica la medicina tradicional, plantas útiles, artesanías y cuentos ancestrales. La experiencia apoya directamente a la comunidad local y promueve la conservación de la Amazonía.",
         "ubicacion": {
-          "latitud": -6.1548,
-          "longitud": -77.1764,
-          "direccion": "Comunidad Awajún, Región Amazonas",
+          "latitud": -5.733736,
+          "longitud": -77.385785,
+          "direccion": "Comunidad Awajún, Región San Martín",
           "como_llegar": "Desde Rioja, tomar transporte a la comunidad (aprox. 45 min en auto). Visitas coordinadas con anticipación.",
-          "google_maps_link": "https://maps.app.goo.gl/1pXcECuWRTwN5bCN8"
+          "google_maps_link": "https://maps.app.goo.gl/J3zRWdfZUjcakaxW8"
         },
         "galeria_imagenes": [
           {
-            "url": "https://www.sernanp.gob.pe/documents/20182/1217014/bosque+de+las+nuwas.jpg",
+            "url": "https://images.squarespace-cdn.com/content/v1/58d072963e00bea07a2ca2da/1644530559432-UTNVX23V82TW5ZZZHK1I/5+%281%29.jpg?format=1500w",
             "descripcion": "Sendero interpretativo dentro del bosque"
           },
           {
-            "url": "https://aws-cdn.sernanp.gob.pe/wp-content/uploads/2021/03/06123258/bosque-nuwas.jpg",
+            "url": "https://tarapoto.com/wp-content/uploads/2020/06/frutos-exoticos-peru.jpg",
             "descripcion": "Mujeres Awajún guiando la experiencia"
           },
           {
-            "url": "https://turismoperu.info/wp-content/uploads/2022/03/bosque-de-las-nuwas-1.jpg",
+            "url": "https://www.regionsanmartin.gob.pe/img.jpg?pagina=fotoAlbum&ruta=/FOTOS/NOTICIAS/ALBUM_6795/FOTO_2513.png",
             "descripcion": "Explicación de plantas medicinales"
           },
           {
-            "url": "https://www.gob.pe/institucion/sernanp/noticias/526782-bosque-de-las-nuwas.jpg",
+            "url": "https://tarapoto.com/wp-content/uploads/2020/06/artesania-awajun.jpg",
             "descripcion": "Artesanías elaboradas por las Nuwas"
           }
         ],
-        "video_recomendado": "https://youtu.be/XXYv2p-0cR0?si=DpJbSCNTUrtMy-LB",
+        "video_recomendado": "https://youtu.be/Zmwwv7XgZ2M?si=r7-KX3CyBM2o2SMg",
         "que_hacer": [
           "Recorrer senderos interpretativos",
           "Aprender sobre plantas medicinales",
@@ -592,7 +592,7 @@
       "nombre": "Reserva Ecológica Tingana",
       "vista_previa": {
         "descripcion_corta": "Área de conservación privada famosa por sus paseos en canoa a remo entre humedales amazónicos, ideal para avistamiento de fauna.",
-        "imagen_principal": "https://www.ytuqueplanes.com/imagenes/fotos/novedades/interna-Tingana-4.jpg",
+        "imagen_principal": "https://tarapoto.com/wp-content/uploads/2020/06/tingana.jpg",
         "calificacion": 4.9,
         "total_reseñas": 1780,
         "tiempo_estimado": "Día completo",
@@ -610,23 +610,23 @@
         },
         "galeria_imagenes": [
           {
-            "url": "https://www.ytuqueplanes.com/imagenes/fotos/novedades/interna-Tingana-1.jpg",
+            "url": "https://www.peru.travel/Contenido/Experiencia/Imagen/es/1194/1.1/Moyobamba-San-Martin-desktop.jpg",
             "descripcion": "Paseo en canoa entre árboles renaco"
           },
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Tingana.jpg",
+            "url": "https://www.ikamexpeditions.com.pe/wp-content/uploads/2024/05/20240211_150217-1.jpg",
             "descripcion": "Observación de aves y fauna silvestre"
           },
           {
-            "url": "https://www.moyobamba.com.pe/images/stories/tingana/tingana-04.jpg",
+            "url": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/foto.aspx?cod=463421",
             "descripcion": "Guías locales conduciendo la canoa"
           },
           {
-            "url": "https://turismoperu.info/wp-content/uploads/2022/03/tingana.jpg",
+            "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/15/6f/fd/screen-9f53b560478abef4.jpg?w=1200&h=-1&s=1",
             "descripcion": "Paisaje de humedal amazónico en Tingana"
           }
         ],
-        "video_recomendado": "https://youtu.be/z5YyXn1ebkA?si=yz-Ef6c34zt07hGa",
+        "video_recomendado": "https://youtu.be/I38HogA13yw?si=blrYWJQLTOwqdoid",
         "que_hacer": [
           "Navegar en canoa a remo por los humedales",
           "Avistamiento de aves y monos",
@@ -676,7 +676,7 @@
       "nombre": "Ruta del Café y las Orquídeas (Moyobamba)",
       "vista_previa": {
         "descripcion_corta": "Recorrido por fincas cafetaleras y viveros de orquídeas exóticas en la capital de las orquídeas del Perú.",
-        "imagen_principal": "https://www.ytuqueplanes.com/imagenes/fotos/novedades/interna-Cafe-Orquideas-1.jpg",
+        "imagen_principal": "https://www.rumbosdelperu.com/wp-content/uploads/2020/07/cafe_4.jpg",
         "calificacion": 4.8,
         "total_reseñas": 1240,
         "tiempo_estimado": "Medio día",
@@ -686,31 +686,31 @@
       "informacion_completa": {
         "descripcion_detallada": "Moyobamba es reconocida como la Ciudad de las Orquídeas. Esta ruta combina visitas a fincas cafetaleras donde conocerás todo el proceso del café de altura, desde la planta hasta la taza, y viveros especializados con orquídeas de distintas formas y colores. Una experiencia para los amantes de la naturaleza, la fotografía y el café orgánico.",
         "ubicacion": {
-          "latitud": -6.0333,
-          "longitud": -76.9667,
+          "latitud": -6.04020,
+          "longitud": -76.96980,
           "direccion": "Moyobamba, San Martín",
           "como_llegar": "Se accede desde el centro de Moyobamba, las fincas están a 15-30 min en auto.",
-          "google_maps_link": "https://maps.app.goo.gl/tB2A7LhA6uR1FiEn8"
+          "google_maps_link": "https://maps.app.goo.gl/g8gocTRcbtUDgihv9"
         },
         "galeria_imagenes": [
           {
-            "url": "https://www.ytuqueplanes.com/imagenes/fotos/novedades/interna-Cafe-Orquideas-2.jpg",
+            "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/24/06/ce/esta-es-nuestra-entrada.jpg?w=900&h=500&s=1",
             "descripcion": "Finca cafetalera en Moyobamba"
           },
           {
-            "url": "https://cloudfront-us-east-1.images.arcpublishing.com/elcomercio/GMJUPGSIBBBGPP7IRZ25JTTKFI.jpg",
+            "url": "https://www.rumbosdelperu.com/wp-content/uploads/2020/07/RUTA-DEL-CAFE_06-1.jpg",
             "descripcion": "Productor mostrando granos de café"
           },
           {
-            "url": "https://www.peru.travel/Contenido/Experiencia/Imagen/pe/242/1.2/Moyobamba%20orquideas.jpg",
+            "url": "http://rutadelaorquidea.com/img/vivero/etsa/etsa1.png",
             "descripcion": "Vivero de orquídeas en plena floración"
           },
           {
-            "url": "https://www.ytuqueplanes.com/imagenes/fotos/novedades/interna-Cafe-Orquideas-3.jpg",
+            "url": "https://www.blog.recorrido.pe/wp-content/uploads/2019/05/bloom-blur-close-up-87016-1.jpg",
             "descripcion": "Detalle de orquídea exótica amazónica"
           }
         ],
-        "video_recomendado": "https://youtu.be/oDL9zU5hNDM?si=HbGe4qYk31HYTNL6",
+        "video_recomendado": "https://youtu.be/uDstV9kvNcw?si=4M9QZ6_I4U--MPhT",
         "que_hacer": [
           "Visitar fincas de café orgánico",
           "Participar en cata de café",
@@ -760,7 +760,7 @@
       "nombre": "Circuito Termal de Moyobamba",
       "vista_previa": {
         "descripcion_corta": "Relájate en pozas termales rodeadas de naturaleza en la ciudad de Moyobamba, famosa por sus baños medicinales.",
-        "imagen_principal": "https://www.ytuqueplanes.com/imagenes/fotos/novedades/interna-Termales-Moyobamba-1.jpg",
+        "imagen_principal": "https://scontent.ftru1-1.fna.fbcdn.net/v/t39.30808-6/475848939_28370427102572494_7039092406336909110_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFY2MFPVrPGf1imAODQ4sfaID8Xc23Y0rggPxdzbdjSuJtwxf-Pf6rFe7CawV_nY6BWpvgLsB1d2c4wVDjpSaLp&_nc_ohc=lGwwsKGxEf8Q7kNvwF9lMCF&_nc_oc=AdnMyEnb10AYnRC910mjlZcvbQCrfAZI8ELjSjs1ZBa7d-ZnU9DMMHZGyk1x8GFMvmNz3L953zTkCUS6qguiTh1F&_nc_zt=23&_nc_ht=scontent.ftru1-1.fna&_nc_gid=Pj1D6P96lzhiBOncp5Vjmg&oh=00_AfQtAKeYw2qPQtr_lRe-4VTTx6lKBA4cez_t7vl2yShWVQ&oe=68752148",
         "calificacion": 4.7,
         "total_reseñas": 890,
         "tiempo_estimado": "2-3 horas",
@@ -778,11 +778,11 @@
         },
         "galeria_imagenes": [
           {
-            "url": "https://www.ytuqueplanes.com/imagenes/fotos/novedades/interna-Termales-Moyobamba-2.jpg",
+            "url": "https://tarapoto.com/s/img/wp-content/uploads/2020/06/ba%C3%B1os-termales-de-moyobamba-683x1024.jpg",
             "descripcion": "Poza termal rodeada de vegetación"
           },
           {
-            "url": "https://www.moyobamba.com.pe/images/stories/banos_termales/termales-04.jpg",
+            "url": "https://tarapoto.com/wp-content/uploads/2020/06/moyobamba-ba%C3%B1os-termales-1024x683.jpg",
             "descripcion": "Visitantes disfrutando de aguas termales"
           },
           {
